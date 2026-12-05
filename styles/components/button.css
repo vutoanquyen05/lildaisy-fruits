@@ -1,0 +1,114 @@
+/* ==========================================================================
+   Buttons, Icon Buttons & Filter Chips (BEM)
+   ========================================================================== */
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-xs);
+  min-height: 2.875rem;
+  padding: 0.7rem 1.65rem;
+  border: 1px solid transparent;
+  border-radius: var(--radius-pill);
+  background-color: var(--color-ruby);
+  color: #ffffff;
+  font-size: 0.95rem;
+  font-weight: 600;
+  line-height: 1.2;
+  text-align: center;
+  transition:
+    background-color var(--duration-fast) var(--ease-standard),
+    transform var(--duration-fast) var(--ease-standard),
+    box-shadow var(--duration-fast) var(--ease-standard);
+}
+
+.button:hover:not(:disabled) {
+  background-color: var(--color-ruby-hover);
+}
+
+.button:active:not(:disabled) {
+  background-color: var(--color-ruby-active);
+  transform: translateY(1px);
+}
+
+.button:disabled {
+  opacity: 0.55;
+}
+
+.button--full {
+  width: 100%;
+}
+
+.button--compact {
+  min-height: 2.65rem;
+  padding: 0.5rem 1.05rem;
+  font-size: 0.9rem;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.button--secondary {
+  background-color: transparent;
+  border-color: var(--color-line-strong);
+  color: var(--color-ink);
+}
+
+.button--secondary:hover:not(:disabled) {
+  background-color: rgba(48, 39, 32, 0.05);
+}
+
+/* Link dạng nút văn bản gạch chân màu đỏ rượu */
+.text-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.25rem 0.35rem;
+  border: 0;
+  background: transparent;
+  color: var(--color-ruby);
+  font-size: 0.925rem;
+  font-weight: 500;
+  text-decoration: underline;
+  text-underline-offset: 0.22em;
+  transition: color var(--duration-fast) ease;
+}
+
+.text-link:hover:not(:disabled) {
+  color: var(--color-ruby-hover);
+}
+
+/* Chip bộ lọc (dùng cho cả Danh mục sản phẩm & Trạng thái đơn hàng) */
+.chip {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 2.375rem;
+  padding: 0.45rem 1.1rem;
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-pill);
+  background-color: var(--color-paper);
+  color: var(--color-ink);
+  font-size: 0.9rem;
+  font-weight: 500;
+  line-height: 1.2;
+  white-space: nowrap;
+  user-select: none;
+  transition:
+    background-color var(--duration-fast) ease,
+    border-color var(--duration-fast) ease,
+    color var(--duration-fast) ease;
+}
+
+.chip:hover:not(.chip--active) {
+  border-color: var(--color-leaf);
+  background-color: #ffffff;
+}
+
+.chip--active,
+.chip[aria-pressed="true"] {
+  border-color: var(--color-leaf);
+  background-color: var(--color-leaf);
+  color: #ffffff;
+}

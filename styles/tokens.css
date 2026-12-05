@@ -1,0 +1,73 @@
+/* ==========================================================================
+   Design Tokens — Lil’Daisy Fruits
+   Bảng biến thiết kế tập trung giúp dễ dàng kế thừa và đồng bộ giao diện.
+   ========================================================================== */
+
+:root {
+  /* Palette thương hiệu (trích xuất chính xác từ bản gốc) */
+  --color-paper: #fffaf3;
+  --color-surface: #ffffff;
+  --color-sage-tint: #f2f3eb;
+  --color-sage-tint-alt: #f3f4ed;
+  --color-footer-bg: #edf0e7;
+  --color-blush-frame: #ebc4be;
+  --color-blush-soft: #f9ebed;
+
+  --color-ink: #302720;
+  --color-ink-muted: #5f5349;
+  --color-ink-subtle: #7a6d62;
+
+  --color-ruby: #952c40;
+  --color-ruby-hover: #7d2234;
+  --color-ruby-active: #681b2a;
+
+  --color-leaf: #455a40;
+  --color-leaf-hover: #384a34;
+
+  --color-line: #dfd7cc;
+  --color-line-strong: #cbbeb0;
+  --color-backdrop: rgba(36, 28, 22, 0.46);
+
+  /* Mạng xã hội */
+  --color-facebook: #1877f2;
+  --color-zalo: #0068ff;
+  --color-tiktok: #111111;
+
+  /* Typography */
+  --font-serif: "Noto Serif Display", Georgia, "Times New Roman", serif;
+  --font-sans: "Be Vietnam Pro", "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+
+  /* Kích thước khung & Header */
+  --container-max: 1180px;
+  --container-gutter: clamp(1rem, 3vw, 2rem);
+  --header-height: 81px;
+
+  /* Khoảng cách */
+  --space-2xs: 0.25rem;
+  --space-xs: 0.5rem;
+  --space-sm: 0.75rem;
+  --space-md: 1rem;
+  --space-lg: 1.5rem;
+  --space-xl: 2rem;
+  --space-2xl: 3rem;
+  --space-section: clamp(3.25rem, 6vw, 5.25rem);
+
+  /* Bo góc */
+  --radius-sm: 0.625rem;
+  --radius-md: 0.875rem;
+  --radius-lg: 1.125rem;
+  --radius-xl: 1.375rem;
+  --radius-hero-arch: 8.5rem 1.5rem 1.5rem 1.5rem;
+  --radius-pill: 999px;
+
+  /* Đổ bóng */
+  --shadow-card: 0 4px 16px rgba(48, 39, 32, 0.04);
+  --shadow-card-hover: 0 12px 28px rgba(48, 39, 32, 0.1);
+  --shadow-modal: 0 24px 60px rgba(30, 22, 16, 0.24);
+  --shadow-floating: 0 3px 10px rgba(48, 39, 32, 0.1);
+
+  /* Chuyển động */
+  --ease-standard: cubic-bezier(0.22, 1, 0.36, 1);
+  --duration-fast: 160ms;
+  --duration-normal: 240ms;
+}

@@ -1,0 +1,63 @@
+/* ==========================================================================
+   About Section — Về chúng tôi (BEM)
+   ========================================================================== */
+
+.about {
+  background-color: var(--color-sage-tint);
+  padding-block: var(--space-section);
+}
+
+.about__inner {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.12fr);
+  grid-template-areas:
+    "title title"
+    "media story";
+  align-items: start;
+  gap: 1.5rem clamp(2rem, 4.5vw, 3.75rem);
+}
+
+.about__title {
+  grid-area: title;
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: clamp(2rem, 3.4vw, 2.65rem);
+  font-weight: 400;
+  line-height: 1.18;
+  color: var(--color-leaf);
+}
+
+.about__media {
+  grid-area: media;
+  width: 100%;
+  aspect-ratio: 3 / 2;
+  border-radius: var(--radius-lg);
+  object-fit: cover;
+  box-shadow: var(--shadow-card);
+}
+
+.about__story {
+  grid-area: story;
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.about__paragraph {
+  margin: 0;
+  color: var(--color-ink);
+  font-size: clamp(1.0625rem, 1.18vw, 1.15rem);
+  line-height: 1.76;
+  text-align: justify;
+}
+
+@media (max-width: 760px) {
+  .about__inner {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas:
+      "title"
+      "media"
+      "story";
+    gap: 1.25rem;
+  }
+}

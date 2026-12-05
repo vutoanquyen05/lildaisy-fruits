@@ -1,0 +1,100 @@
+/* ==========================================================================
+   Footer & Social Links (BEM)
+   ========================================================================== */
+
+.footer {
+  background-color: var(--color-footer-bg);
+  border-top: 1px solid var(--color-line);
+  padding-block: 2.75rem 3rem;
+}
+
+.footer__inner {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr) minmax(0, 1.25fr);
+  gap: 2rem clamp(2rem, 5vw, 4rem);
+}
+
+.footer__brand {
+  display: inline-block;
+  font-family: var(--font-serif);
+  font-size: 1.55rem;
+  font-weight: 600;
+  color: var(--color-ruby);
+  line-height: 1.2;
+}
+
+.footer__tagline {
+  margin: 0.35rem 0 1rem;
+  color: var(--color-ink-muted);
+  font-size: 0.94rem;
+}
+
+.footer__socials {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+}
+
+.footer__social-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.15rem;
+  height: 2.15rem;
+  border-radius: 0.5rem;
+  color: #ffffff;
+  transition: transform var(--duration-fast) ease, opacity var(--duration-fast) ease;
+}
+
+.footer__social-link:hover {
+  transform: translateY(-2px);
+  opacity: 0.92;
+}
+
+.footer__social-link--facebook {
+  background-color: var(--color-facebook);
+}
+
+.footer__social-link--zalo {
+  background-color: var(--color-zalo);
+}
+
+.footer__social-link--tiktok {
+  background-color: var(--color-tiktok);
+}
+
+.footer__social-icon {
+  width: 1.25rem;
+  height: 1.25rem;
+}
+
+.footer__heading {
+  margin: 0 0 0.75rem;
+  color: var(--color-leaf);
+  font-size: 0.92rem;
+  font-weight: 700;
+}
+
+.footer__links {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.footer__link {
+  color: var(--color-ink);
+  font-size: 0.94rem;
+  transition: color var(--duration-fast) ease;
+}
+
+.footer__link:hover {
+  color: var(--color-ruby);
+  text-decoration: underline;
+}
+
+@media (max-width: 760px) {
+  .footer__inner {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.65rem;
+  }
+}

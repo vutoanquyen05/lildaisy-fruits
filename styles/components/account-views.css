@@ -1,0 +1,361 @@
+/* ==========================================================================
+   Account Modal Views: Auth Form, Gender Picker, Profile & Orders (BEM)
+   ========================================================================== */
+
+.auth-form__group {
+  margin-bottom: 0.95rem;
+}
+
+.auth-form__label {
+  display: block;
+  margin-bottom: 0.38rem;
+  color: var(--color-ink);
+  font-size: 0.92rem;
+  font-weight: 500;
+}
+
+.auth-form__required {
+  color: var(--color-ruby);
+}
+
+.auth-form__input {
+  width: 100%;
+  padding: 0.68rem 0.9rem;
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-sm);
+  background-color: var(--color-surface);
+  color: var(--color-ink);
+  font-size: 0.95rem;
+  transition: border-color var(--duration-fast) ease;
+}
+
+.auth-form__input::placeholder {
+  color: var(--color-ink-subtle);
+}
+
+.auth-form__input[readonly] {
+  background-color: var(--color-sage-tint);
+  color: var(--color-ink-muted);
+}
+
+/* Gender Radio Picker Block */
+.gender-picker {
+  margin: 0 0 0.95rem;
+  padding: 0;
+  border: 0;
+}
+
+.gender-picker__legend {
+  padding: 0;
+  margin-bottom: 0.42rem;
+  font-size: 0.92rem;
+  font-weight: 500;
+}
+
+.gender-picker__grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.65rem;
+}
+
+.gender-picker__option {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.62rem 0.85rem;
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-sm);
+  background-color: var(--color-surface);
+  cursor: pointer;
+  transition:
+    background-color var(--duration-fast) ease,
+    border-color var(--duration-fast) ease,
+    color var(--duration-fast) ease;
+}
+
+.gender-picker__radio {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.gender-picker__icon {
+  width: 1.25rem;
+  height: 1.25rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.gender-picker__text {
+  font-size: 0.94rem;
+  font-weight: 500;
+}
+
+.gender-picker__option:has(.gender-picker__radio:checked),
+.gender-picker__option--selected {
+  border-color: var(--color-ruby);
+  background-color: var(--color-blush-soft);
+  color: var(--color-ruby);
+}
+
+.gender-picker__option:has(.gender-picker__radio:checked) .gender-picker__text,
+.gender-picker__option--selected .gender-picker__text {
+  font-weight: 700;
+}
+
+.gender-picker__option:has(.gender-picker__radio:focus-visible) {
+  outline: 2px solid var(--color-ruby);
+  outline-offset: 2px;
+}
+
+.auth-form__fieldset {
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+/* OTP Fieldset */
+.otp-box {
+  margin: 0 0 1rem;
+  padding: 0.95rem 1rem;
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-md);
+  background-color: rgba(255, 255, 255, 0.65);
+}
+
+.otp-box__legend {
+  padding-inline: 0.35rem;
+  color: var(--color-leaf);
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.otp-box__hint {
+  margin: 0 0 0.75rem;
+  padding: 0.5rem 0.75rem;
+  border-radius: 0.5rem;
+  background-color: var(--color-sage-tint);
+  color: var(--color-leaf);
+  font-size: 0.88rem;
+  font-weight: 600;
+}
+
+/* Error, Notice & Links */
+.auth-form__error {
+  margin: 0 0 0.85rem;
+  color: var(--color-ruby);
+  font-size: 0.9rem;
+  font-weight: 500;
+}
+
+.auth-form__error--success {
+  color: var(--color-leaf);
+}
+
+.auth-form__error:empty {
+  display: none;
+}
+
+.auth-form__links {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.35rem;
+  margin-top: 0.85rem;
+}
+
+/* Reset Password Success View */
+.reset-success {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.1rem;
+  padding-top: 0.25rem;
+  text-align: center;
+}
+
+.reset-success__badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 3.25rem;
+  height: 3.25rem;
+  border: 1.5px solid rgba(69, 90, 64, 0.28);
+  border-radius: 50%;
+  background-color: var(--color-sage-tint);
+  color: var(--color-leaf);
+}
+
+.reset-success__icon {
+  width: 1.6rem;
+  height: 1.6rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.reset-success__message {
+  margin: 0;
+  color: var(--color-ink);
+  font-size: 0.96rem;
+  line-height: 1.6;
+}
+
+/* Profile View */
+.profile-view {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.profile-view__welcome {
+  margin: 0;
+  font-size: 1rem;
+  color: var(--color-ink);
+}
+
+.profile-view__logout {
+  align-self: center;
+}
+
+/* Personal Info View */
+.personal-info__card {
+  margin: 0 0 1rem;
+  padding: 0.25rem 1rem;
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-md);
+  background-color: var(--color-surface);
+}
+
+.personal-info__row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-block: 0.78rem;
+  border-bottom: 1px solid rgba(223, 215, 204, 0.65);
+}
+
+.personal-info__row:last-child {
+  border-bottom: 0;
+}
+
+.personal-info__label {
+  color: var(--color-ink-muted);
+  font-size: 0.9rem;
+  font-weight: 500;
+}
+
+.personal-info__value {
+  margin: 0;
+  color: var(--color-ink);
+  font-size: 0.95rem;
+  font-weight: 600;
+  text-align: right;
+  overflow-wrap: anywhere;
+}
+
+.personal-info__actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-top: 0.35rem;
+}
+
+.personal-info__actions .button {
+  min-width: 7.5rem;
+}
+
+.auth-form__inline-row {
+  display: flex;
+  align-items: stretch;
+  gap: 0.55rem;
+}
+
+.auth-form__inline-row .auth-form__input {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.auth-form__inline-btn {
+  min-width: 5.75rem;
+}
+
+.auth-form__inline-btn:disabled {
+  opacity: 0.38;
+  background-color: var(--color-ruby);
+  cursor: not-allowed;
+}
+
+/* Orders View */
+.orders-view__filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 1.15rem;
+}
+
+.orders-view__list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+  margin-bottom: 1.15rem;
+}
+
+.orders-view__empty {
+  margin: 0;
+  padding: 1.5rem 1rem;
+  border: 1px dashed var(--color-line-strong);
+  border-radius: var(--radius-md);
+  background-color: rgba(255, 255, 255, 0.55);
+  color: var(--color-ink-muted);
+  text-align: center;
+  font-size: 0.94rem;
+}
+
+.order-card {
+  padding: 1.05rem 1.15rem;
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-md);
+  background-color: var(--color-surface);
+}
+
+.order-card__id {
+  display: block;
+  margin-bottom: 0.2rem;
+  font-size: 0.96rem;
+  font-weight: 700;
+}
+
+.order-card__meta {
+  margin: 0 0 0.65rem;
+  color: var(--color-ink-muted);
+  font-size: 0.88rem;
+}
+
+.order-card__items {
+  margin: 0 0 0.65rem;
+  padding-left: 1.2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  font-size: 0.92rem;
+}
+
+.order-card__total {
+  display: block;
+  font-size: 0.95rem;
+  font-weight: 700;
+}
+
+.orders-view__back {
+  display: flex;
+  justify-content: center;
+}

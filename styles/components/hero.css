@@ -1,0 +1,132 @@
+/* ==========================================================================
+   Hero Section (BEM)
+   ========================================================================== */
+
+.hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.08fr);
+  align-items: center;
+  gap: clamp(2rem, 5vw, 4rem);
+  padding-block: clamp(2.5rem, 5vw, 4.25rem) clamp(3rem, 6vw, 4.75rem);
+}
+
+.hero__content {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.hero__eyebrow {
+  margin: 0 0 1rem;
+  color: var(--color-leaf);
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+.hero__title {
+  margin: 0 0 1.35rem;
+  font-family: var(--font-serif);
+  font-size: clamp(2.65rem, 5.4vw, 4.5rem);
+  font-weight: 400;
+  line-height: 1.08;
+  letter-spacing: -0.02em;
+  color: var(--color-ink);
+}
+
+.hero__title-accent {
+  display: block;
+  font-style: italic;
+  color: var(--color-ruby);
+}
+
+.hero__intro {
+  margin: 0 0 1.85rem;
+  max-width: 38ch;
+  color: var(--color-ink-muted);
+  font-size: clamp(1rem, 1.2vw, 1.08rem);
+  line-height: 1.65;
+}
+
+.hero__media {
+  position: relative;
+  margin: 0;
+  border-radius: var(--radius-hero-arch);
+  overflow: hidden;
+  background-color: var(--color-blush-frame);
+  aspect-ratio: 5 / 4;
+  box-shadow: var(--shadow-card);
+}
+
+.hero__image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.hero__caption {
+  position: absolute;
+  left: 1.15rem;
+  bottom: 1.15rem;
+  padding: 0.4rem 1rem;
+  border-radius: var(--radius-pill);
+  background-color: rgba(255, 250, 243, 0.94);
+  backdrop-filter: blur(6px);
+  color: var(--color-ink);
+  font-family: var(--font-serif);
+  font-size: 0.95rem;
+  font-style: italic;
+  box-shadow: 0 2px 8px rgba(48, 39, 32, 0.08);
+}
+
+/* Tablet & Mobile layout (khớp bố cục ảnh 768w & 390w) */
+@media (max-width: 760px) {
+  .hero {
+    grid-template-columns: minmax(0, 1fr) minmax(9.5rem, 44%);
+    grid-template-areas:
+      "eyebrow eyebrow"
+      "title   media"
+      "intro   intro"
+      "cta     cta";
+    gap: 1rem 1.1rem;
+    padding-block: 1.75rem 2.5rem;
+  }
+
+  .hero__content {
+    display: contents;
+  }
+
+  .hero__eyebrow {
+    grid-area: eyebrow;
+    margin-bottom: 0.15rem;
+  }
+
+  .hero__title {
+    grid-area: title;
+    align-self: center;
+    margin-bottom: 0;
+    font-size: clamp(2rem, 8.2vw, 2.75rem);
+  }
+
+  .hero__media {
+    grid-area: media;
+    aspect-ratio: 1 / 1;
+    border-radius: 3.75rem 1rem 1rem 1rem;
+  }
+
+  .hero__caption {
+    display: none;
+  }
+
+  .hero__intro {
+    grid-area: intro;
+    margin: 0.35rem 0 0.5rem;
+    max-width: none;
+  }
+
+  .hero__cta {
+    grid-area: cta;
+    justify-self: start;
+  }
+}

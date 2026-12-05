@@ -1,0 +1,1024 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fffaf3">
+  <meta name="description" content="Lil’Daisy Fruits — Giỏ quà tặng trái cây tươi và trái cây nhập khẩu tuyển chọn, gửi trọn tâm ý đến người thương.">
+  <title>Lil’Daisy Fruits · Giỏ quà trái cây</title>
+
+  <link rel="icon" type="image/svg+xml" href="images/brand.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Noto+Serif+Display:ital,wght@0,400;0,500;0,600;1,400;1,600&display=swap"
+    rel="stylesheet"
+  >
+  <link rel="stylesheet" href="styles/style.css">
+</head>
+<body>
+  <!-- ==================== HEADER ==================== -->
+  <header class="header" data-site-header>
+    <div class="header__inner container">
+      <a class="brand" href="#top">
+        <img class="brand__logo" src="images/brand.svg" width="44" height="44" alt="">
+        <span class="brand__wordmark">Lil’Daisy <span class="brand__accent">Fruits</span></span>
+      </a>
+
+      <nav id="main-nav" class="header__nav" data-main-nav aria-label="Điều hướng chính">
+        <a class="header__nav-link" href="#about">Về chúng tôi</a>
+        <a class="header__nav-link" href="#collection">Giỏ quà tặng</a>
+        <a class="header__nav-link" href="#gift-boxes">Hộp quà tặng</a>
+        <a class="header__nav-link" href="#imported-fruit">Trái cây nhập khẩu</a>
+        <a class="header__nav-link" href="#contact">Liên hệ</a>
+      </nav>
+
+      <div class="header__actions">
+        <button
+          class="header__action-btn"
+          type="button"
+          data-cart-open
+          aria-label="Giỏ hàng, 0 sản phẩm"
+          aria-haspopup="dialog"
+          aria-controls="shop-modal"
+        >
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M2 3h3l2.5 11h11.6L22 6H6M8 14l-1 3h12"></path>
+            <circle cx="9" cy="20" r="1.15"></circle>
+            <circle cx="18" cy="20" r="1.15"></circle>
+          </svg>
+          <b class="header__badge" data-cart-badge aria-hidden="true">0</b>
+        </button>
+
+        <button
+          class="header__action-btn"
+          type="button"
+          data-account-open
+          aria-label="Tài khoản"
+          aria-haspopup="dialog"
+          aria-controls="account-modal"
+        >
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true">
+            <circle cx="12" cy="8" r="4"></circle>
+            <path d="M4 21v-1a8 8 0 0 1 16 0v1"></path>
+          </svg>
+        </button>
+
+        <button
+          class="header__action-btn header__menu-btn"
+          type="button"
+          data-nav-toggle
+          aria-controls="main-nav"
+          aria-expanded="false"
+          aria-label="Mở menu điều hướng"
+        >
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+            <path class="header__menu-bars" d="M3 6h18M3 12h18M3 18h18"></path>
+            <path class="header__menu-close" d="m5 5 14 14M19 5 5 19"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== MAIN CONTENT ==================== -->
+  <main id="top">
+    <!-- Hero -->
+    <section class="hero container" aria-label="Giới thiệu nổi bật">
+      <div class="hero__content">
+        <p class="hero__eyebrow">LIL’DAISY FRUITS</p>
+        <h1 class="hero__title">
+          Giỏ quà tươi,
+          <em class="hero__title-accent">thay lời yêu.</em>
+        </h1>
+        <p class="hero__intro">
+          Chọn một giỏ trái cây, viết đôi dòng lên thiệp và gửi chút ngọt lành đến người bạn thương.
+        </p>
+        <a class="button hero__cta" href="#collection">Khám phá giỏ quà</a>
+      </div>
+
+      <figure class="hero__media">
+        <img
+          class="hero__image"
+          src="images/basket/basket-1.png"
+          width="900"
+          height="900"
+          fetchpriority="high"
+          alt="Giỏ mây đựng táo đỏ, lê, cam và nho tím, thắt nơ đỏ rượu cạnh hoa baby trắng"
+        >
+        <figcaption class="hero__caption">Giỏ Hồng Ngọc</figcaption>
+      </figure>
+    </section>
+
+    <!-- Về chúng tôi -->
+    <section class="about" id="about" aria-labelledby="about-title">
+      <div class="about__inner container">
+        <h2 class="about__title" id="about-title">Về chúng tôi</h2>
+        <div class="about__story">
+          <p class="about__paragraph">
+            Đôi khi, một giỏ trái cây là cách giản dị để nói lời cảm ơn hay gửi lời thăm hỏi. Lil’Daisy Fruits mong cửa hàng sẽ là nơi bạn tin tưởng tìm đến mỗi khi muốn chọn quà cho người thân, bạn bè hay đối tác.
+          </p>
+          <p class="about__paragraph">
+            Với mỗi giỏ quà, chúng tôi muốn chọn những trái vừa độ ngon, giúp bạn biết rõ từng loại quả đến từ đâu và chọn được món hợp ý người nhận. Niềm vui của chúng tôi là hình dung khoảnh khắc người nhận mở giỏ, nhìn thấy loại quả mình thích rồi mỉm cười khi đọc lời bạn viết trên thiệp.
+          </p>
+        </div>
+        <img
+          class="about__media"
+          src="images/strawberry-harvest.png"
+          width="1200"
+          height="896"
+          loading="lazy"
+          alt="Góc nhìn từ trên cao, ba nông dân đội nón lá hái dâu tây giữa các luống và xếp vào giỏ mây."
+        >
+      </div>
+    </section>
+
+    <!-- Danh mục 1: Giỏ quà tặng -->
+    <section class="catalog container" id="collection" data-catalog="baskets" aria-labelledby="baskets-title">
+      <h2 class="catalog__title" id="baskets-title" data-catalog-title tabindex="-1">Giỏ quà tặng</h2>
+
+      <div class="filter-bar">
+        <div class="filter-bar__categories" data-catalog-categories>
+          <div class="filter-bar__chips" role="group" data-catalog-chips aria-label="Lọc theo dịp"></div>
+          <button
+            class="filter-bar__more-btn"
+            type="button"
+            data-catalog-chips-toggle
+            aria-expanded="false"
+            aria-label="Hiện thêm nhãn phân loại"
+            title="Xem thêm nhãn"
+            hidden
+          >
+            <svg class="filter-bar__more-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="m6 9 6 6 6-6"></path>
+            </svg>
+          </button>
+        </div>
+        <div class="filter-bar__controls">
+          <input
+            class="filter-bar__input"
+            type="search"
+            data-catalog-search
+            placeholder="Nhập tên giỏ quà..."
+            aria-label="Tìm tên giỏ quà"
+            aria-controls="baskets-grid"
+          >
+          <select
+            class="filter-bar__select"
+            data-catalog-budget
+            aria-label="Ngân sách giỏ quà"
+            aria-controls="baskets-grid"
+          ></select>
+        </div>
+      </div>
+
+      <div class="catalog__stage">
+        <button
+          class="catalog__nav-btn catalog__nav-btn--prev"
+          type="button"
+          data-catalog-prev
+          aria-label="Trang trước giỏ quà"
+          aria-controls="baskets-grid"
+        >
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="m15 5-7 7 7 7"></path>
+          </svg>
+        </button>
+
+        <div class="product-grid" id="baskets-grid" data-catalog-grid></div>
+
+        <button
+          class="catalog__nav-btn catalog__nav-btn--next"
+          type="button"
+          data-catalog-next
+          aria-label="Trang sau giỏ quà"
+          aria-controls="baskets-grid"
+        >
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="m9 5 7 7-7 7"></path>
+          </svg>
+        </button>
+
+        <div class="catalog__footer" data-catalog-pager>
+          <span class="catalog__page-status" data-catalog-status aria-live="polite" aria-atomic="true"></span>
+        </div>
+      </div>
+
+      <p class="catalog__empty" data-catalog-empty hidden>
+        Chưa có giỏ phù hợp. Hãy thử tên giỏ khác hoặc thay đổi bộ lọc.
+      </p>
+    </section>
+
+    <!-- Danh mục 2: Hộp quà tặng -->
+    <section class="catalog container" id="gift-boxes" data-catalog="boxes" aria-labelledby="boxes-title">
+      <h2 class="catalog__title" id="boxes-title" data-catalog-title tabindex="-1">Hộp quà tặng</h2>
+
+      <div class="filter-bar">
+        <div class="filter-bar__categories" data-catalog-categories>
+          <div class="filter-bar__chips" role="group" data-catalog-chips aria-label="Lọc theo dịp"></div>
+          <button
+            class="filter-bar__more-btn"
+            type="button"
+            data-catalog-chips-toggle
+            aria-expanded="false"
+            aria-label="Hiện thêm nhãn phân loại"
+            title="Xem thêm nhãn"
+            hidden
+          >
+            <svg class="filter-bar__more-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="m6 9 6 6 6-6"></path>
+            </svg>
+          </button>
+        </div>
+        <div class="filter-bar__controls">
+          <input
+            class="filter-bar__input"
+            type="search"
+            data-catalog-search
+            placeholder="Nhập tên hộp quà..."
+            aria-label="Tìm tên hộp quà"
+            aria-controls="boxes-grid"
+          >
+          <select
+            class="filter-bar__select"
+            data-catalog-budget
+            aria-label="Ngân sách hộp quà"
+            aria-controls="boxes-grid"
+          ></select>
+        </div>
+      </div>
+
+      <div class="catalog__stage">
+        <button
+          class="catalog__nav-btn catalog__nav-btn--prev"
+          type="button"
+          data-catalog-prev
+          aria-label="Trang trước hộp quà"
+          aria-controls="boxes-grid"
+        >
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="m15 5-7 7 7 7"></path>
+          </svg>
+        </button>
+
+        <div class="product-grid" id="boxes-grid" data-catalog-grid></div>
+
+        <button
+          class="catalog__nav-btn catalog__nav-btn--next"
+          type="button"
+          data-catalog-next
+          aria-label="Trang sau hộp quà"
+          aria-controls="boxes-grid"
+        >
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="m9 5 7 7-7 7"></path>
+          </svg>
+        </button>
+
+        <div class="catalog__footer" data-catalog-pager>
+          <span class="catalog__page-status" data-catalog-status aria-live="polite" aria-atomic="true"></span>
+        </div>
+      </div>
+
+      <p class="catalog__empty" data-catalog-empty hidden>
+        Chưa có hộp quà phù hợp. Hãy thử tên hộp khác hoặc thay đổi bộ lọc.
+      </p>
+    </section>
+
+    <!-- Danh mục 3: Trái cây nhập khẩu -->
+    <section class="catalog container" id="imported-fruit" data-catalog="fruits" aria-labelledby="fruits-title">
+      <h2 class="catalog__title" id="fruits-title" data-catalog-title tabindex="-1">Trái cây nhập khẩu</h2>
+
+      <div class="filter-bar">
+        <div class="filter-bar__categories" data-catalog-categories>
+          <div class="filter-bar__chips" role="group" data-catalog-chips aria-label="Lọc theo xuất xứ"></div>
+          <button
+            class="filter-bar__more-btn"
+            type="button"
+            data-catalog-chips-toggle
+            aria-expanded="false"
+            aria-label="Hiện thêm nhãn phân loại"
+            title="Xem thêm nhãn"
+            hidden
+          >
+            <svg class="filter-bar__more-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="m6 9 6 6 6-6"></path>
+            </svg>
+          </button>
+        </div>
+        <div class="filter-bar__controls">
+          <input
+            class="filter-bar__input"
+            type="search"
+            data-catalog-search
+            placeholder="Nhập tên trái cây..."
+            aria-label="Tìm tên trái cây"
+            aria-controls="fruits-grid"
+          >
+          <select
+            class="filter-bar__select"
+            data-catalog-budget
+            aria-label="Ngân sách trái cây"
+            aria-controls="fruits-grid"
+          ></select>
+        </div>
+      </div>
+
+      <div class="catalog__stage">
+        <button
+          class="catalog__nav-btn catalog__nav-btn--prev"
+          type="button"
+          data-catalog-prev
+          aria-label="Trang trước trái cây nhập khẩu"
+          aria-controls="fruits-grid"
+        >
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="m15 5-7 7 7 7"></path>
+          </svg>
+        </button>
+
+        <div class="product-grid" id="fruits-grid" data-catalog-grid></div>
+
+        <button
+          class="catalog__nav-btn catalog__nav-btn--next"
+          type="button"
+          data-catalog-next
+          aria-label="Trang sau trái cây nhập khẩu"
+          aria-controls="fruits-grid"
+        >
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="m9 5 7 7-7 7"></path>
+          </svg>
+        </button>
+
+        <div class="catalog__footer" data-catalog-pager>
+          <span class="catalog__page-status" data-catalog-status aria-live="polite" aria-atomic="true"></span>
+        </div>
+      </div>
+
+      <p class="catalog__empty" data-catalog-empty hidden>
+        Chưa có hộp trái cây phù hợp. Hãy thử tên trái cây khác hoặc thay đổi bộ lọc.
+      </p>
+    </section>
+
+    <!-- Liên hệ -->
+    <section class="contact" id="contact" aria-labelledby="contact-title">
+      <div class="container">
+        <h2 class="contact__title" id="contact-title">Liên hệ</h2>
+
+        <div class="contact__grid">
+          <!-- Form góp ý -->
+          <form class="contact__card feedback-form" id="feedback-form">
+            <h3 class="contact__subtitle">Góp ý</h3>
+
+            <label class="feedback-form__label" for="feedback-name">Họ và tên của bạn</label>
+            <input
+              class="feedback-form__field"
+              id="feedback-name"
+              type="text"
+              name="fullName"
+              autocomplete="name"
+              maxlength="100"
+              placeholder="Nhập họ và tên của bạn..."
+            >
+
+            <label class="feedback-form__label" for="feedback-email">
+              Email của bạn <span class="feedback-form__required" aria-hidden="true">*</span>
+            </label>
+            <input
+              class="feedback-form__field"
+              id="feedback-email"
+              type="email"
+              name="email"
+              autocomplete="email"
+              placeholder="Nhập email của bạn..."
+              required
+            >
+
+            <label class="feedback-form__label" for="feedback-message">Ý kiến của bạn</label>
+            <textarea
+              class="feedback-form__field feedback-form__textarea"
+              id="feedback-message"
+              name="message"
+              rows="5"
+              maxlength="1000"
+              placeholder="Nhập ý kiến của bạn..."
+              required
+            ></textarea>
+
+            <div class="feedback-form__actions">
+              <button class="button" type="submit">Gửi</button>
+              <button class="button button--secondary" type="button" data-feedback-copy hidden>
+                Sao chép nội dung
+              </button>
+            </div>
+            <p class="feedback-form__status" data-feedback-status role="status"></p>
+          </form>
+
+          <!-- Vị trí cửa hàng -->
+          <div class="contact__card store-info">
+            <h3 class="contact__subtitle">Vị trí cửa hàng</h3>
+
+            <address class="store-info__list">
+              <div class="store-info__item">
+                <svg class="store-info__icon" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M6 3h3l2 5-2.5 2a15 15 0 0 0 5.5 5.5l2-2.5 5 2v3c0 2-1.5 3-3.3 2.8A19 19 0 0 1 3.2 6.3C3 4.5 4 3 6 3Z"></path>
+                </svg>
+                <a class="store-info__link" href="tel:0982088098">0982.088.098</a>
+              </div>
+
+              <div class="store-info__item">
+                <svg class="store-info__icon" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0Z"></path>
+                  <circle cx="12" cy="10" r="2.5"></circle>
+                </svg>
+                <span>12 Nguyễn Trọng Tuyển, P. Cầu Kiệu, TP.HCM</span>
+              </div>
+            </address>
+
+            <iframe
+              class="store-info__map"
+              title="Vị trí Lil’Daisy Fruits trên Google Maps"
+              loading="lazy"
+              src="https://maps.google.com/maps?q=12%20Nguy%E1%BB%85n%20Tr%E1%BB%8Dng%20Tuy%E1%BB%83n%2C%20P.%20C%E1%BA%A7u%20Ki%E1%BB%87u%2C%20TP.HCM&amp;z=17&amp;hl=vi&amp;output=embed"
+            ></iframe>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="footer" id="footer">
+    <div class="footer__inner container">
+      <div>
+        <a class="footer__brand" href="#top">Lil’Daisy Fruits</a>
+        <p class="footer__tagline">Giỏ quà tặng và trái cây nhập khẩu</p>
+        <div class="footer__socials" role="group" aria-label="Mạng xã hội">
+          <a
+            class="footer__social-link footer__social-link--facebook"
+            href="https://www.facebook.com/profile.php?id=61573855359072"
+            aria-label="Facebook của Lil’Daisy Fruits"
+            title="Facebook của Lil’Daisy Fruits"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <svg class="footer__social-icon" viewBox="0 0 24 24" aria-hidden="true">
+              <path fill="currentColor" d="M14 22v-9h3l.5-3.5H14V7.3c0-1 .3-1.7 1.8-1.7H18V2.5c-.7-.1-1.6-.2-2.8-.2-3 0-5 1.9-5 5.1v2.1H7V13h3.2v9Z"></path>
+            </svg>
+          </a>
+
+          <a
+            class="footer__social-link footer__social-link--zalo"
+            href="https://zalo.me/0982088098"
+            aria-label="Liên hệ Zalo qua số 0982.088.098"
+            title="Liên hệ Zalo qua số 0982.088.098"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <svg class="footer__social-icon" viewBox="0 0 30 30" aria-hidden="true">
+              <path fill="currentColor" d="M15 2C7.6 2 2 6.8 2 13.8c0 3 1.1 5.8 3.2 7.9L3.8 27l6.3-2.2c1.5.5 3.2.8 4.9.8 7.4 0 13-4.9 13-11.8S22.4 2 15 2Z"></path>
+              <text x="15" y="17" fill="#0068ff" font-family="Arial, sans-serif" font-size="10" font-weight="700" text-anchor="middle">Zalo</text>
+            </svg>
+          </a>
+
+          <a
+            class="footer__social-link footer__social-link--tiktok"
+            href="https://www.tiktok.com/@lildaisy.fruits"
+            aria-label="TikTok của Lil’Daisy Fruits"
+            title="TikTok của Lil’Daisy Fruits"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <svg class="footer__social-icon" viewBox="0 0 24 24" aria-hidden="true">
+              <path fill="currentColor" d="M14 2h3c.3 2.7 1.8 4.4 4.5 4.8v3.3a9.6 9.6 0 0 1-4.5-1.5v7.2a6.2 6.2 0 1 1-6.1-6.2v3.3a2.9 2.9 0 1 0 3.1 2.9Z"></path>
+            </svg>
+          </a>
+        </div>
+      </div>
+
+      <div>
+        <h3 class="footer__heading">Sản phẩm</h3>
+        <div class="footer__links">
+          <a class="footer__link" href="#collection">Giỏ quà tặng</a>
+          <a class="footer__link" href="#gift-boxes">Hộp quà tặng</a>
+          <a class="footer__link" href="#imported-fruit">Trái cây nhập khẩu</a>
+        </div>
+      </div>
+
+      <div>
+        <h3 class="footer__heading">Liên hệ</h3>
+        <address class="footer__links">
+          <a class="footer__link" href="tel:0982088098">0982.088.098</a>
+          <a class="footer__link" href="mailto:lildaisyfruits@gmail.com">lildaisyfruits@gmail.com</a>
+          <a class="footer__link" href="#contact">12 Nguyễn Trọng Tuyển, P. Cầu Kiệu, TP.HCM</a>
+        </address>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== ACCOUNT MODAL ==================== -->
+  <dialog class="modal modal--narrow" id="account-modal" aria-labelledby="account-modal-title">
+    <button class="modal__close" type="button" data-modal-close aria-label="Đóng">×</button>
+    <h2 class="modal__title" id="account-modal-title" data-account-title tabindex="-1">Đăng ký</h2>
+
+    <!-- Form Đăng ký / Đăng nhập -->
+    <form class="auth-form" data-auth-form>
+      <div data-signup-fields>
+        <div class="auth-form__group">
+          <label class="auth-form__label" for="account-name">Họ và tên</label>
+          <input
+            class="auth-form__input"
+            id="account-name"
+            data-auth-name
+            type="text"
+            name="fullName"
+            autocomplete="name"
+            maxlength="100"
+            placeholder="Nhập họ tên..."
+          >
+        </div>
+
+        <fieldset class="gender-picker">
+          <legend class="gender-picker__legend">Giới tính</legend>
+          <div class="gender-picker__grid">
+            <label class="gender-picker__option">
+              <input class="gender-picker__radio" type="radio" name="gender" value="Nam" checked>
+              <svg class="gender-picker__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                <path d="M7 9V7a5 5 0 0 1 10 0v3c0 3-2.3 5.5-5 5.5S7 13 7 10V9Zm0-1c2.5 0 4-1 5-2.6 1.2 1.5 2.8 2.3 5 2.6"></path>
+                <path d="M3 22c.5-4 4-6 7-6l2 2 2-2c3 0 6.5 2 7 6"></path>
+              </svg>
+              <span class="gender-picker__text">Nam</span>
+            </label>
+
+            <label class="gender-picker__option">
+              <input class="gender-picker__radio" type="radio" name="gender" value="Nữ">
+              <svg class="gender-picker__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                <path d="M5.2 16c1.3-2.3.9-5.1 1-8a5.8 5.8 0 0 1 11.6 0c.1 3-.3 5.7 1 8M8 9c2.6-.3 4.4-1.9 5.3-3.4.6 1.5 1.6 2.6 2.7 3.4v1.5c0 2.7-1.8 5-4 5s-4-2.3-4-5V9Z"></path>
+                <path d="M3 22c.5-4 4-6 7-6l2 2 2-2c3 0 6.5 2 7 6"></path>
+              </svg>
+              <span class="gender-picker__text">Nữ</span>
+            </label>
+          </div>
+        </fieldset>
+      </div>
+
+      <div class="auth-form__group">
+        <label class="auth-form__label" for="account-phone">
+          Số điện thoại <span class="auth-form__required" aria-hidden="true">*</span>
+        </label>
+        <input
+          class="auth-form__input"
+          id="account-phone"
+          data-auth-phone
+          name="phone"
+          type="tel"
+          inputmode="numeric"
+          autocomplete="tel-national"
+          pattern="0[0-9]{9}"
+          title="Nhập đúng 10 chữ số, bắt đầu bằng 0"
+          placeholder="Nhập số điện thoại..."
+          required
+        >
+      </div>
+
+      <div class="auth-form__group">
+        <label class="auth-form__label" for="account-password">
+          Mật khẩu <span class="auth-form__required" aria-hidden="true">*</span>
+        </label>
+        <input
+          class="auth-form__input"
+          id="account-password"
+          data-auth-password
+          name="password"
+          type="password"
+          autocomplete="new-password"
+          placeholder="Nhập mật khẩu..."
+          required
+        >
+      </div>
+
+      <div class="auth-form__group" data-confirm-group>
+        <label class="auth-form__label" for="account-confirm">
+          Xác nhận mật khẩu <span class="auth-form__required" aria-hidden="true">*</span>
+        </label>
+        <input
+          class="auth-form__input"
+          id="account-confirm"
+          data-auth-confirm
+          type="password"
+          autocomplete="new-password"
+          placeholder="Nhập lại mật khẩu..."
+          required
+        >
+      </div>
+
+      <p class="auth-form__error" data-auth-error role="alert"></p>
+
+      <button class="button button--full" type="submit" data-auth-submit>Đăng ký</button>
+
+      <div class="auth-form__links">
+        <button class="text-link" type="button" data-auth-switch>Bạn đã có tài khoản ? Đăng nhập</button>
+        <button class="text-link" type="button" data-auth-forgot hidden>Quên mật khẩu ?</button>
+      </div>
+    </form>
+
+    <!-- Bước 2 Đăng ký: Xác nhận số điện thoại bằng mã OTP -->
+    <form class="auth-form" data-signup-otp-form hidden>
+      <div class="auth-form__group">
+        <label class="auth-form__label" for="signup-otp-phone">Số điện thoại nhận OTP</label>
+        <div class="auth-form__inline-row">
+          <input
+            class="auth-form__input"
+            id="signup-otp-phone"
+            data-signup-otp-phone
+            type="tel"
+            readonly
+          >
+          <button
+            class="button button--compact auth-form__inline-btn"
+            type="button"
+            data-signup-resend-otp
+          >Gửi lại</button>
+        </div>
+      </div>
+
+      <div class="otp-box">
+        <p class="otp-box__hint" data-signup-otp-hint></p>
+        <div class="auth-form__group">
+          <label class="auth-form__label" for="signup-otp-code">
+            Mã xác nhận OTP <span class="auth-form__required" aria-hidden="true">*</span>
+          </label>
+          <input
+            class="auth-form__input"
+            id="signup-otp-code"
+            data-signup-otp-code
+            type="text"
+            inputmode="numeric"
+            autocomplete="one-time-code"
+            maxlength="6"
+            placeholder="Nhập mã OTP..."
+            required
+          >
+        </div>
+      </div>
+
+      <p class="auth-form__error" data-signup-otp-error role="alert"></p>
+
+      <div class="personal-info__actions">
+        <button class="button button--secondary" type="button" data-signup-otp-back>Quay lại</button>
+        <button class="button" type="submit" data-signup-otp-submit>Xác nhận</button>
+      </div>
+    </form>
+
+    <!-- Thông báo Đăng ký thành công -->
+    <div class="reset-success" data-signup-success-view hidden>
+      <div class="reset-success__badge" aria-hidden="true">
+        <svg class="reset-success__icon" viewBox="0 0 24 24">
+          <path d="m5 12.5 4.5 4.5L19 7.5"></path>
+        </svg>
+      </div>
+      <p class="reset-success__message" data-signup-success-message>
+        Đăng ký tài khoản thành công. Số điện thoại của bạn đã được xác nhận.
+      </p>
+      <button class="button button--full" type="button" data-signup-success-continue>Vào tài khoản</button>
+    </div>
+
+    <!-- Form Quên mật khẩu (3 bước: Nhập SĐT -> Xác nhận OTP -> Nhập & xác nhận mật khẩu mới) -->
+    <form class="auth-form" data-recovery-form hidden>
+      <div class="auth-form__group">
+        <label class="auth-form__label" for="account-recovery-phone">
+          Số điện thoại đã đăng ký <span class="auth-form__required" aria-hidden="true">*</span>
+        </label>
+        <input
+          class="auth-form__input"
+          id="account-recovery-phone"
+          data-recovery-phone
+          type="tel"
+          inputmode="numeric"
+          autocomplete="tel-national"
+          pattern="0[0-9]{9}"
+          title="Nhập đúng 10 chữ số, bắt đầu bằng 0"
+          placeholder="Nhập số điện thoại..."
+          required
+        >
+      </div>
+
+      <!-- Bước 2: Chỉ hiển thị ô nhập OTP -->
+      <fieldset class="otp-box" data-otp-fieldset hidden disabled>
+        <legend class="otp-box__legend">Xác nhận OTP</legend>
+        <p class="otp-box__hint" data-otp-hint></p>
+
+        <div class="auth-form__group">
+          <label class="auth-form__label" for="account-otp-code">
+            Mã OTP <span class="auth-form__required" aria-hidden="true">*</span>
+          </label>
+          <input
+            class="auth-form__input"
+            id="account-otp-code"
+            data-otp-code
+            type="text"
+            inputmode="numeric"
+            autocomplete="one-time-code"
+            pattern="[0-9]{6}"
+            maxlength="6"
+            placeholder="Nhập mã OTP 6 chữ số..."
+            required
+          >
+        </div>
+      </fieldset>
+
+      <!-- Bước 3: Chỉ hiển thị sau khi đã xác thực đúng OTP -->
+      <fieldset class="auth-form__fieldset" data-reset-fieldset hidden disabled>
+        <div class="auth-form__group">
+          <label class="auth-form__label" for="account-new-password">
+            Mật khẩu mới <span class="auth-form__required" aria-hidden="true">*</span>
+          </label>
+          <input
+            class="auth-form__input"
+            id="account-new-password"
+            data-new-password
+            type="password"
+            autocomplete="new-password"
+            placeholder="Nhập mật khẩu mới..."
+            required
+          >
+        </div>
+
+        <div class="auth-form__group">
+          <label class="auth-form__label" for="account-confirm-new-password">
+            Xác nhận mật khẩu mới <span class="auth-form__required" aria-hidden="true">*</span>
+          </label>
+          <input
+            class="auth-form__input"
+            id="account-confirm-new-password"
+            data-confirm-new-password
+            type="password"
+            autocomplete="new-password"
+            placeholder="Nhập lại mật khẩu mới..."
+            required
+          >
+        </div>
+      </fieldset>
+
+      <p class="auth-form__error" data-recovery-error role="alert"></p>
+
+      <button class="button button--full" type="submit" data-recovery-submit>Lấy mã OTP</button>
+
+      <div class="auth-form__links">
+        <button class="text-link" type="button" data-recovery-back>Quay lại đăng nhập</button>
+      </div>
+    </form>
+
+    <!-- Thông báo Đổi mật khẩu thành công -->
+    <div class="reset-success" data-reset-success-view hidden>
+      <div class="reset-success__badge" aria-hidden="true">
+        <svg class="reset-success__icon" viewBox="0 0 24 24">
+          <path d="m5 12.5 4.5 4.5L19 7.5"></path>
+        </svg>
+      </div>
+      <p class="reset-success__message" data-reset-success-message>
+        Mật khẩu của bạn đã được cập nhật thành công. Vui lòng đăng nhập lại bằng mật khẩu mới.
+      </p>
+      <button class="button button--full" type="button" data-reset-success-login>Đăng nhập</button>
+    </div>
+
+    <!-- Hồ sơ tài khoản -->
+    <div class="profile-view" data-profile-view hidden>
+      <p class="profile-view__welcome" data-profile-welcome></p>
+      <button class="button button--secondary button--full" type="button" data-profile-info>Thông tin cá nhân</button>
+      <button class="button button--full" type="button" data-profile-orders>Đơn hàng</button>
+      <button class="button button--secondary button--full" type="button" data-profile-change-password>Đổi mật khẩu</button>
+      <button class="text-link profile-view__logout" type="button" data-profile-logout>Đăng xuất</button>
+    </div>
+
+    <!-- Thông tin cá nhân (Xem & Chỉnh sửa) -->
+    <section class="personal-info" data-personal-info-view hidden>
+      <!-- Chế độ xem thông tin cá nhân -->
+      <div data-info-display>
+        <dl class="personal-info__card">
+          <div class="personal-info__row">
+            <dt class="personal-info__label">Họ và tên</dt>
+            <dd class="personal-info__value" data-info-name-value></dd>
+          </div>
+          <div class="personal-info__row">
+            <dt class="personal-info__label">Giới tính</dt>
+            <dd class="personal-info__value" data-info-gender-value></dd>
+          </div>
+          <div class="personal-info__row">
+            <dt class="personal-info__label">Số điện thoại</dt>
+            <dd class="personal-info__value" data-info-phone-value></dd>
+          </div>
+        </dl>
+
+        <p class="auth-form__error auth-form__error--success" data-info-status role="status"></p>
+
+        <div class="personal-info__actions">
+          <button class="button button--secondary" type="button" data-info-back>Quay lại</button>
+          <button class="button" type="button" data-info-edit>Chỉnh sửa</button>
+        </div>
+      </div>
+
+      <!-- Chế độ chỉnh sửa thông tin cá nhân -->
+      <form class="auth-form" data-info-form hidden>
+        <div class="auth-form__group">
+          <label class="auth-form__label" for="account-edit-name">Họ và tên</label>
+          <input
+            class="auth-form__input"
+            id="account-edit-name"
+            data-info-edit-name
+            type="text"
+            name="fullName"
+            autocomplete="name"
+            maxlength="100"
+            placeholder="Nhập họ tên..."
+          >
+        </div>
+
+        <fieldset class="gender-picker">
+          <legend class="gender-picker__legend">Giới tính</legend>
+          <div class="gender-picker__grid">
+            <label class="gender-picker__option">
+              <input class="gender-picker__radio" type="radio" name="editGender" value="Nam" checked>
+              <svg class="gender-picker__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                <path d="M7 9V7a5 5 0 0 1 10 0v3c0 3-2.3 5.5-5 5.5S7 13 7 10V9Zm0-1c2.5 0 4-1 5-2.6 1.2 1.5 2.8 2.3 5 2.6"></path>
+                <path d="M3 22c.5-4 4-6 7-6l2 2 2-2c3 0 6.5 2 7 6"></path>
+              </svg>
+              <span class="gender-picker__text">Nam</span>
+            </label>
+
+            <label class="gender-picker__option">
+              <input class="gender-picker__radio" type="radio" name="editGender" value="Nữ">
+              <svg class="gender-picker__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                <path d="M5.2 16c1.3-2.3.9-5.1 1-8a5.8 5.8 0 0 1 11.6 0c.1 3-.3 5.7 1 8M8 9c2.6-.3 4.4-1.9 5.3-3.4.6 1.5 1.6 2.6 2.7 3.4v1.5c0 2.7-1.8 5-4 5s-4-2.3-4-5V9Z"></path>
+                <path d="M3 22c.5-4 4-6 7-6l2 2 2-2c3 0 6.5 2 7 6"></path>
+              </svg>
+              <span class="gender-picker__text">Nữ</span>
+            </label>
+          </div>
+        </fieldset>
+
+        <div class="auth-form__group">
+          <label class="auth-form__label" for="account-edit-phone">
+            Số điện thoại <span class="auth-form__required" aria-hidden="true">*</span>
+          </label>
+          <div class="auth-form__inline-row">
+            <input
+              class="auth-form__input"
+              id="account-edit-phone"
+              data-info-edit-phone
+              name="phone"
+              type="tel"
+              inputmode="numeric"
+              autocomplete="tel-national"
+              pattern="0[0-9]{9}"
+              title="Nhập đúng 10 chữ số, bắt đầu bằng 0"
+              placeholder="Nhập số điện thoại..."
+              required
+            >
+            <button
+              class="button button--compact auth-form__inline-btn"
+              type="button"
+              data-info-send-otp
+              disabled
+            >Gửi mã</button>
+          </div>
+        </div>
+
+        <div class="auth-form__group" data-info-otp-box hidden>
+          <p class="otp-box__hint" data-info-otp-hint></p>
+          <div class="auth-form__inline-row">
+            <input
+              class="auth-form__input"
+              id="account-info-otp-code"
+              data-info-otp-code
+              type="text"
+              inputmode="numeric"
+              autocomplete="one-time-code"
+              maxlength="6"
+              placeholder="Nhập mã OTP..."
+            >
+            <button
+              class="button button--compact auth-form__inline-btn"
+              type="button"
+              data-info-verify-otp
+            >Xác nhận</button>
+          </div>
+        </div>
+
+        <p class="auth-form__error" data-info-error role="alert"></p>
+
+        <div class="personal-info__actions">
+          <button class="button button--secondary" type="button" data-info-cancel>Quay lại</button>
+          <button class="button" type="submit" data-info-save>Lưu thay đổi</button>
+        </div>
+      </form>
+    </section>
+
+    <!-- Đổi mật khẩu trong tài khoản (phải gửi & xác nhận đúng OTP mới được đổi) -->
+    <form class="auth-form" data-change-pw-form hidden>
+      <div class="auth-form__group">
+        <label class="auth-form__label" for="account-cpw-phone">Số điện thoại xác thực</label>
+        <div class="auth-form__inline-row">
+          <input
+            class="auth-form__input"
+            id="account-cpw-phone"
+            data-cpw-phone
+            type="tel"
+            readonly
+          >
+          <button
+            class="button button--compact auth-form__inline-btn"
+            type="button"
+            data-cpw-send-otp
+          >Gửi mã</button>
+        </div>
+      </div>
+
+      <div class="auth-form__group" data-cpw-otp-box hidden>
+        <p class="otp-box__hint" data-cpw-otp-hint></p>
+        <div class="auth-form__inline-row">
+          <input
+            class="auth-form__input"
+            id="account-cpw-otp-code"
+            data-cpw-otp-code
+            type="text"
+            inputmode="numeric"
+            autocomplete="one-time-code"
+            maxlength="6"
+            placeholder="Nhập mã OTP..."
+          >
+          <button
+            class="button button--compact auth-form__inline-btn"
+            type="button"
+            data-cpw-verify-otp
+          >Xác nhận</button>
+        </div>
+      </div>
+
+      <fieldset class="auth-form__fieldset" data-cpw-fields hidden disabled>
+        <div class="auth-form__group">
+          <label class="auth-form__label" for="account-cpw-new-password">
+            Mật khẩu mới <span class="auth-form__required" aria-hidden="true">*</span>
+          </label>
+          <input
+            class="auth-form__input"
+            id="account-cpw-new-password"
+            data-cpw-new-password
+            type="password"
+            autocomplete="new-password"
+            placeholder="Nhập mật khẩu mới..."
+            required
+          >
+        </div>
+
+        <div class="auth-form__group">
+          <label class="auth-form__label" for="account-cpw-confirm-password">
+            Xác nhận mật khẩu mới <span class="auth-form__required" aria-hidden="true">*</span>
+          </label>
+          <input
+            class="auth-form__input"
+            id="account-cpw-confirm-password"
+            data-cpw-confirm-password
+            type="password"
+            autocomplete="new-password"
+            placeholder="Nhập lại mật khẩu mới..."
+            required
+          >
+        </div>
+      </fieldset>
+
+      <p class="auth-form__error" data-cpw-error role="alert"></p>
+
+      <div class="personal-info__actions">
+        <button class="button button--secondary" type="button" data-cpw-back>Quay lại</button>
+        <button class="button" type="submit" data-cpw-submit hidden>Đổi mật khẩu</button>
+      </div>
+    </form>
+
+    <!-- Quản lý đơn hàng -->
+    <section class="orders-view" data-orders-view hidden>
+      <div class="orders-view__filters" role="group" aria-label="Lọc đơn hàng">
+        <button class="chip" type="button" data-order-filter="delivered" aria-pressed="true">Lịch sử đơn hàng</button>
+        <button class="chip" type="button" data-order-filter="pending" aria-pressed="false">Đang đợi duyệt</button>
+        <button class="chip" type="button" data-order-filter="shipping" aria-pressed="false">Đang giao hàng</button>
+      </div>
+      <div class="orders-view__list" data-order-list aria-live="polite"></div>
+      <div class="orders-view__back">
+        <button class="text-link" type="button" data-orders-back>Quay lại tài khoản</button>
+      </div>
+    </section>
+  </dialog>
+
+  <!-- ==================== SHOP MODAL (Chi tiết / Giỏ hàng / Đặt hàng) ==================== -->
+  <dialog class="modal" id="shop-modal" aria-labelledby="shop-modal-title">
+    <button class="modal__close" type="button" data-modal-close aria-label="Đóng">×</button>
+    <div data-shop-modal-body></div>
+  </dialog>
+
+  <!-- ==================== TOAST STATUS ==================== -->
+  <p class="toast" id="toast-status" role="status" aria-live="polite"></p>
+
+  <script type="module" src="src/main.js"></script>
+</body>
+</html>

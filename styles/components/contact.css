@@ -1,0 +1,149 @@
+/* ==========================================================================
+   Contact Section — Liên hệ & Góp ý (BEM)
+   ========================================================================== */
+
+.contact {
+  background-color: var(--color-sage-tint-alt);
+  padding-block: var(--space-section);
+}
+
+.contact__title {
+  margin: 0 0 1.65rem;
+  font-family: var(--font-serif);
+  font-size: clamp(2rem, 3.4vw, 2.65rem);
+  font-weight: 400;
+  line-height: 1.18;
+  color: var(--color-leaf);
+}
+
+.contact__grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(1.25rem, 2.5vw, 1.85rem);
+  align-items: stretch;
+}
+
+.contact__card {
+  display: flex;
+  flex-direction: column;
+  padding: clamp(1.35rem, 3vw, 2rem);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-lg);
+  background-color: var(--color-paper);
+}
+
+.contact__subtitle {
+  margin: 0 0 1.15rem;
+  font-family: var(--font-serif);
+  font-size: 1.45rem;
+  font-weight: 400;
+  color: var(--color-ink);
+}
+
+/* Feedback Form Block */
+.feedback-form__label {
+  display: block;
+  margin-bottom: 0.4rem;
+  color: var(--color-ink);
+  font-size: 0.92rem;
+  font-weight: 500;
+}
+
+.feedback-form__required {
+  color: var(--color-ruby);
+}
+
+.feedback-form__field {
+  width: 100%;
+  margin-bottom: 1rem;
+  padding: 0.68rem 0.9rem;
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-sm);
+  background-color: var(--color-surface);
+  color: var(--color-ink);
+  font-size: 0.95rem;
+  transition: border-color var(--duration-fast) ease;
+}
+
+.feedback-form__field::placeholder {
+  color: var(--color-ink-subtle);
+}
+
+.feedback-form__field:hover {
+  border-color: var(--color-line-strong);
+}
+
+.feedback-form__textarea {
+  resize: vertical;
+  min-height: 8.5rem;
+}
+
+.feedback-form__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+  margin-top: 0.25rem;
+}
+
+.feedback-form__status {
+  margin: 0.85rem 0 0;
+  color: var(--color-leaf);
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+
+.feedback-form__status:empty {
+  display: none;
+}
+
+/* Store Location Block */
+.store-info__list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  margin-bottom: 1.15rem;
+}
+
+.store-info__item {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.6rem;
+  color: var(--color-ink);
+  font-size: 0.95rem;
+}
+
+.store-info__icon {
+  flex-shrink: 0;
+  width: 1.15rem;
+  height: 1.15rem;
+  margin-top: 0.2rem;
+  fill: none;
+  stroke: var(--color-leaf);
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.store-info__link:hover {
+  color: var(--color-ruby);
+  text-decoration: underline;
+}
+
+.store-info__map {
+  flex: 1 1 auto;
+  width: 100%;
+  min-height: 19rem;
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-md);
+}
+
+@media (max-width: 760px) {
+  .contact__grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .store-info__map {
+    min-height: 15.5rem;
+  }
+}
