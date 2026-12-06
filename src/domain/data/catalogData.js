@@ -42,7 +42,7 @@ const rawGiftBoxes = [
 const rawImportedFruits = [
   { id: 101, name: 'Táo Gala', origin: 'New Zealand', price: 119000, flavor: 'Thịt giòn, vị ngọt dịu', image: 'images/fruit/fruit-1.webp' },
   { id: 102, name: 'Cam Navel', origin: 'Úc', price: 99000, flavor: 'Múi mọng nước, thơm nhẹ', image: 'images/fruit/fruit-2.webp' },
-  { id: 103, name: 'Táo xanh Granny Smith', origin: 'Mỹ', price: 129000, flavor: 'Thịt giòn chắc, vị chua thanh mát', image: 'images/fruit/fruit-3.webp' },
+  { id: 103, name: 'Nho xanh không hạt', origin: 'Mỹ', price: 209000, flavor: 'Quả xanh giòn mọng, vị ngọt thanh mát', image: 'images/fruit/fruit-3.webp' },
   { id: 104, name: 'Nho đỏ không hạt', origin: 'Úc', price: 219000, flavor: 'Quả căng mọng, ngọt giòn tự nhiên', image: 'images/fruit/fruit-4.webp' },
   { id: 105, name: 'Táo xanh Pháp', origin: 'Pháp', price: 135000, flavor: 'Vỏ xanh bóng, giòn thơm dịu nhẹ', image: 'images/fruit/fruit-5.webp' },
   { id: 106, name: 'Nho đỏ Crimson', origin: 'Mỹ', price: 229000, flavor: 'Trái săn chắc, vị ngọt đậm đà', image: 'images/fruit/fruit-6.webp' },
