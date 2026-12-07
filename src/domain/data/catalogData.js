@@ -7,6 +7,8 @@ export const STORE_CONTACT = Object.freeze({
   smsPhone: '+84982088098',
   email: 'lildaisyfruits@gmail.com',
   address: '12 Nguyễn Trọng Tuyển, P. Cầu Kiệu, TP.HCM',
+  // Dán URL Web App từ Google Apps Script (scripts/feedback-to-sheets.gs) vào đây để tự động lưu góp ý vào Google Sheets
+  feedbackSheetUrl: 'https://script.google.com/macros/s/AKfycbx5F0XtN8LP1kvhuMESC-YQAlThqYzz02Z7fx-o6cVuLhJZlyy8qs2BC-SPbeuzxFX8/exec',
 });
 
 const rawGiftBaskets = [
