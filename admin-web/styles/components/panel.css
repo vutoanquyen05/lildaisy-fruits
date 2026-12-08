@@ -1,0 +1,434 @@
+/* ==========================================================================
+   Content Panel, Toolbar, Surface Card & Feedback Cards (BEM)
+   ========================================================================== */
+
+.panel__header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--space-md);
+  margin-bottom: 1.35rem;
+}
+
+.panel__title {
+  margin: 0 0 0.25rem;
+  font-family: var(--font-serif);
+  font-size: clamp(1.75rem, 2.8vw, 2.2rem);
+  font-weight: 400;
+  line-height: 1.18;
+  color: var(--color-ink);
+}
+
+.panel__subtitle {
+  margin: 0;
+  color: var(--color-ink-muted);
+  font-size: 0.94rem;
+}
+
+.panel__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+/* Toolbar: Chip lọc + Ô tìm kiếm gọn gàng */
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.85rem 1rem;
+  margin-bottom: 1.15rem;
+}
+
+.toolbar__chips {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+/* Surface container */
+.surface-card {
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-lg);
+  background-color: var(--color-surface);
+  box-shadow: var(--shadow-card);
+  overflow: hidden;
+}
+
+/* Feedback Cards */
+.feedback-notice {
+  margin: 0 0 1rem;
+  padding: 0.75rem 1rem;
+  border: 1px solid var(--color-blush-frame);
+  border-radius: var(--radius-md);
+  background-color: var(--color-blush-soft);
+  color: var(--color-ruby);
+  font-size: 0.9rem;
+}
+
+.feedback-list {
+  display: grid;
+  gap: 0.9rem;
+}
+
+.feedback-card {
+  padding: 1.15rem 1.25rem;
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-lg);
+  background-color: var(--color-surface);
+  box-shadow: var(--shadow-card);
+  transition:
+    background-color var(--duration-fast) ease,
+    border-color var(--duration-fast) ease;
+}
+
+.feedback-card--unread {
+  border-left: 4px solid var(--color-ruby);
+}
+
+.feedback-card--read {
+  border-color: var(--color-green-border);
+  border-left: 4px solid var(--color-green-accent);
+  background-color: var(--color-green-soft);
+}
+
+.feedback-card__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+  margin-bottom: 0.6rem;
+}
+
+.feedback-card__sender {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--color-ink);
+}
+
+.feedback-card__meta {
+  margin: 0.15rem 0 0;
+  color: var(--color-ink-muted);
+  font-size: 0.86rem;
+}
+
+.feedback-card__message {
+  margin: 0 0 0.9rem;
+  color: var(--color-ink);
+  font-size: 0.95rem;
+  line-height: 1.6;
+  white-space: pre-line;
+}
+
+.feedback-card__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+/* Empty State */
+.empty-state {
+  padding: 2.5rem 1.25rem;
+  border: 1px dashed var(--color-line-strong);
+  border-radius: var(--radius-lg);
+  background-color: var(--color-surface);
+  text-align: center;
+  color: var(--color-ink-muted);
+}
+
+.surface-card .empty-state {
+  border: 0;
+  border-radius: 0;
+}
+
+/* Revenue Summary, Unified 3-Box Date ComboBox, Calendar & Clear */
+.revenue-date-bar {
+  position: relative;
+  display: inline-flex;
+  flex-wrap: nowrap;
+  align-items: stretch;
+  min-height: 2.5rem;
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-md);
+  background-color: var(--color-surface);
+  box-shadow: 0 2px 8px rgba(48, 39, 32, 0.03);
+}
+
+.revenue-combobox {
+  position: relative;
+  border-right: 1px solid var(--color-line);
+}
+
+.revenue-combobox--day {
+  width: 4.85rem;
+}
+
+.revenue-combobox--month {
+  width: 5.25rem;
+}
+
+.revenue-combobox--year {
+  width: 5.75rem;
+}
+
+.revenue-combobox__control {
+  display: flex;
+  align-items: stretch;
+  height: 100%;
+  min-height: 2.375rem;
+  background-color: transparent;
+  transition: background-color var(--duration-fast) ease;
+}
+
+.revenue-combobox__control:focus-within {
+  background-color: rgba(249, 235, 237, 0.25);
+}
+
+.revenue-combobox--day .revenue-combobox__control {
+  border-top-left-radius: var(--radius-md);
+  border-bottom-left-radius: var(--radius-md);
+}
+
+.revenue-combobox__input {
+  flex: 1 1 auto;
+  width: 100%;
+  min-width: 0;
+  padding: 0.4rem 0.2rem 0.4rem 0.45rem;
+  border: 0;
+  background: transparent;
+  font-size: 0.89rem;
+  font-weight: 500;
+  text-align: center;
+}
+
+.revenue-combobox__input::placeholder {
+  color: var(--color-ink-subtle);
+  font-weight: 400;
+}
+
+.revenue-combobox__input:focus {
+  outline: none;
+}
+
+.revenue-combobox__toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.45rem;
+  flex-shrink: 0;
+  padding: 0;
+  border: 0;
+  background-color: transparent;
+  color: var(--color-ink-subtle);
+  font-size: 0.78rem;
+  transition: background-color var(--duration-fast) ease, color var(--duration-fast) ease;
+}
+
+.revenue-combobox__toggle:hover {
+  background-color: var(--color-sage-tint);
+  color: var(--color-ruby);
+}
+
+.revenue-date-bar__icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.5rem;
+  min-height: 2.375rem;
+  padding: 0;
+  border: 0;
+  background-color: transparent;
+  transition:
+    background-color var(--duration-fast) ease,
+    color var(--duration-fast) ease;
+}
+
+.revenue-date-bar__icon-btn--calendar {
+  border-right: 1px solid var(--color-line);
+  color: var(--color-ruby);
+}
+
+.revenue-date-bar__icon-btn--clear {
+  border-top-right-radius: var(--radius-md);
+  border-bottom-right-radius: var(--radius-md);
+  color: var(--color-ink-muted);
+}
+
+.revenue-date-bar__icon-btn:hover {
+  background-color: var(--color-blush-soft);
+  color: var(--color-ruby);
+}
+
+.revenue-combobox__menu {
+  position: absolute;
+  top: calc(100% + 0.4rem);
+  left: 0;
+  right: 0;
+  z-index: 20;
+  max-height: 12.5rem;
+  overflow-y: auto;
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-sm);
+  background-color: var(--color-surface);
+  box-shadow: var(--shadow-floating);
+}
+
+.revenue-combobox__option {
+  display: block;
+  width: 100%;
+  padding: 0.42rem 0.5rem;
+  border: 0;
+  border-bottom: 1px solid rgba(223, 215, 204, 0.5);
+  background: transparent;
+  font-size: 0.88rem;
+  text-align: center;
+}
+
+.revenue-combobox__option:last-child {
+  border-bottom: 0;
+}
+
+.revenue-combobox__option:hover,
+.revenue-combobox__option--active {
+  background-color: var(--color-blush-soft);
+  color: var(--color-ruby);
+  font-weight: 600;
+}
+
+.revenue-combobox__empty {
+  margin: 0;
+  padding: 0.5rem 0.6rem;
+  color: var(--color-ink-muted);
+  font-size: 0.82rem;
+  text-align: center;
+}
+
+.revenue-combobox__calendar {
+  position: absolute;
+  top: calc(100% + 0.4rem);
+  left: 0;
+  z-index: 25;
+  width: min(100vw - 2rem, 19.5rem);
+  margin-top: 0;
+  box-shadow: var(--shadow-floating);
+}
+
+.revenue-toolbar-actions {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: 0.65rem;
+}
+
+.revenue-toolbar-actions .search-box {
+  width: 18.5rem;
+  min-width: 12rem;
+}
+
+.revenue-toolbar-actions .search-box__input {
+  min-height: 2.5rem;
+}
+
+.revenue-sync-btn {
+  min-height: 2.5rem;
+  padding: 0.45rem 1.05rem;
+  flex-shrink: 0;
+  border-color: var(--color-green-border);
+  background-color: var(--color-surface);
+  color: var(--color-leaf);
+}
+
+.revenue-sync-btn:hover:not(:disabled) {
+  border-color: var(--color-leaf);
+  background-color: var(--color-sage-soft);
+  color: var(--color-leaf-hover);
+}
+
+@media (max-width: 640px) {
+  .revenue-date-bar {
+    max-width: 100%;
+  }
+
+  .revenue-toolbar-actions {
+    flex-wrap: wrap;
+    width: 100%;
+  }
+
+  .revenue-toolbar-actions .search-box {
+    width: 100%;
+  }
+}
+
+.revenue-summary {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 1rem;
+  margin-bottom: 1.2rem;
+}
+
+.revenue-card {
+  padding: 1.25rem 1.45rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.revenue-card--primary {
+  background: linear-gradient(135deg, var(--color-surface) 60%, rgba(249, 235, 237, 0.45) 100%);
+}
+
+.revenue-card__body {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  min-width: 0;
+}
+
+.revenue-card__label {
+  color: var(--color-ink-muted);
+  font-size: 0.87rem;
+  font-weight: 600;
+}
+
+.revenue-card__value {
+  font-family: var(--font-serif);
+  font-size: clamp(1.55rem, 2.4vw, 1.85rem);
+  font-weight: 700;
+  line-height: 1.15;
+  font-variant-numeric: tabular-nums;
+  color: var(--color-ink);
+}
+
+.revenue-card__value--primary {
+  color: var(--color-ruby);
+}
+
+.revenue-card__caption {
+  color: var(--color-ink-subtle);
+  font-size: 0.8rem;
+}
+
+.revenue-card__icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 3rem;
+  height: 3rem;
+  border-radius: var(--radius-md);
+  background-color: var(--color-sage-tint);
+  color: var(--color-leaf);
+  flex-shrink: 0;
+}
+
+.revenue-card__icon--primary {
+  background-color: var(--color-blush-soft);
+  color: var(--color-ruby);
+}

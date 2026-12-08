@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fffaf3">
+  <title>Lil’Daisy Fruits · Quản lý cửa hàng</title>
+
+  <link rel="icon" type="image/svg+xml" href="images/brand.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Noto+Serif+Display:ital,wght@0,400;0,500;0,600;1,400;1,600&display=swap"
+    rel="stylesheet"
+  >
+  <link rel="stylesheet" href="styles/style.css">
+</head>
+<body>
+  <div class="admin-shell" data-admin-shell>
+    <!-- Thanh đầu trang gọn trên màn hình nhỏ -->
+    <header class="mobile-bar">
+      <div class="brand">
+        <img class="brand__logo" src="images/brand.svg" width="36" height="36" alt="">
+        <span class="brand__wordmark">Lil’Daisy <span class="brand__accent">Fruits</span></span>
+      </div>
+      <button
+        class="mobile-bar__toggle"
+        type="button"
+        data-sidebar-toggle
+        aria-controls="admin-sidebar"
+        aria-expanded="false"
+        aria-label="Mở danh sách mục quản lý"
+      >
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+          <path d="M3 6h18M3 12h18M3 18h18"></path>
+        </svg>
+      </button>
+    </header>
+
+    <div class="sidebar-backdrop" data-sidebar-backdrop></div>
+
+    <!-- Danh sách các mục quản lý bên trái -->
+    <aside id="admin-sidebar" class="sidebar" data-sidebar>
+      <div class="sidebar__header">
+        <div class="brand">
+          <img class="brand__logo" src="images/brand.svg" width="40" height="40" alt="">
+          <div class="brand__text">
+            <span class="brand__wordmark">Lil’Daisy <span class="brand__accent">Fruits</span></span>
+            <span class="brand__sub">Quản lý cửa hàng</span>
+          </div>
+        </div>
+        <button
+          class="sidebar__close"
+          type="button"
+          data-sidebar-close
+          aria-label="Đóng thanh mục"
+        >×</button>
+      </div>
+
+      <nav class="sidebar__nav" aria-label="Mục quản lý">
+        <button
+          class="sidebar__item sidebar__item--active"
+          type="button"
+          data-section-target="orders"
+          aria-current="page"
+        >
+          <svg class="sidebar__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"></path>
+            <rect x="9" y="3" width="6" height="4" rx="1"></rect>
+            <path d="M9 12h6M9 16h4"></path>
+          </svg>
+          <span>Đơn hàng</span>
+        </button>
+
+        <button
+          class="sidebar__item"
+          type="button"
+          data-section-target="products"
+        >
+          <svg class="sidebar__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M5 9h14l-1.5 10h-11L5 9Z"></path>
+            <path d="M9 9V7a3 3 0 0 1 6 0v2"></path>
+          </svg>
+          <span>Sản phẩm</span>
+        </button>
+
+        <button
+          class="sidebar__item"
+          type="button"
+          data-section-target="customers"
+        >
+          <svg class="sidebar__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="8" r="4"></circle>
+            <path d="M4 21v-1a8 8 0 0 1 16 0v1"></path>
+          </svg>
+          <span>Khách hàng</span>
+        </button>
+
+        <button
+          class="sidebar__item"
+          type="button"
+          data-section-target="feedback"
+        >
+          <svg class="sidebar__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M4 6h16a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H8l-4 3V8a2 2 0 0 1 2-2Z"></path>
+          </svg>
+          <span>Góp ý</span>
+        </button>
+
+        <button
+          class="sidebar__item"
+          type="button"
+          data-section-target="revenue"
+        >
+          <svg class="sidebar__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M3 3v18h18"></path>
+            <path d="M7 14l4-4 3 3 5-6"></path>
+          </svg>
+          <span>Doanh thu</span>
+        </button>
+      </nav>
+
+      <div class="sidebar__footer">
+        <a class="sidebar__store-link" href="../index.html">← Xem trang khách hàng</a>
+      </div>
+    </aside>
+
+    <!-- Nội dung mục đang chọn bên phải -->
+    <main class="workspace">
+      <div class="workspace__inner">
+        <!-- 1. Đơn hàng -->
+        <section id="panel-orders" class="panel" data-section="orders" aria-labelledby="orders-title">
+          <div class="panel__header">
+            <div>
+              <h1 id="orders-title" class="panel__title">Đơn hàng</h1>
+              <p class="panel__subtitle">Theo dõi và cập nhật trạng thái đơn đặt hàng.</p>
+            </div>
+          </div>
+
+          <div class="toolbar">
+            <div class="toolbar__chips" data-order-filters></div>
+            <label class="search-box">
+              <svg class="search-box__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+                <circle cx="11" cy="11" r="7"></circle>
+                <path d="m20 20-3.5-3.5"></path>
+              </svg>
+              <input
+                class="search-box__input"
+                type="search"
+                data-order-search
+                placeholder="Tìm mã đơn, tên khách, SĐT..."
+                aria-label="Tìm kiếm đơn hàng"
+              >
+            </label>
+          </div>
+
+          <div class="surface-card" data-orders-container></div>
+        </section>
+
+        <!-- 2. Sản phẩm -->
+        <section id="panel-products" class="panel" data-section="products" aria-labelledby="products-title" hidden>
+          <div class="panel__header">
+            <div>
+              <h1 id="products-title" class="panel__title">Sản phẩm</h1>
+              <p class="panel__subtitle">Quản lý giỏ quà tặng, hộp quà tặng và trái cây nhập khẩu.</p>
+            </div>
+            <div class="panel__actions">
+              <button class="button button--secondary" type="button" data-category-manage>Dịp tặng / Xuất xứ</button>
+              <button class="button" type="button" data-product-add>+ Thêm sản phẩm</button>
+            </div>
+          </div>
+
+          <div class="toolbar">
+            <div class="toolbar__chips" data-product-filters></div>
+            <label class="search-box">
+              <svg class="search-box__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+                <circle cx="11" cy="11" r="7"></circle>
+                <path d="m20 20-3.5-3.5"></path>
+              </svg>
+              <input
+                class="search-box__input"
+                type="search"
+                data-product-search
+                placeholder="Tìm tên sản phẩm, dịp hoặc xuất xứ..."
+                aria-label="Tìm kiếm sản phẩm"
+              >
+            </label>
+          </div>
+
+          <div class="surface-card" data-products-container></div>
+        </section>
+
+        <!-- 3. Khách hàng -->
+        <section id="panel-customers" class="panel" data-section="customers" aria-labelledby="customers-title" hidden>
+          <div class="panel__header">
+            <div>
+              <h1 id="customers-title" class="panel__title">Khách hàng</h1>
+              <p class="panel__subtitle">Danh sách khách hàng đã đặt hàng tại cửa hàng.</p>
+            </div>
+          </div>
+
+          <div class="toolbar">
+            <label class="search-box">
+              <svg class="search-box__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+                <circle cx="11" cy="11" r="7"></circle>
+                <path d="m20 20-3.5-3.5"></path>
+              </svg>
+              <input
+                class="search-box__input"
+                type="search"
+                data-customer-search
+                placeholder="Tìm tên khách hoặc số điện thoại..."
+                aria-label="Tìm kiếm khách hàng"
+              >
+            </label>
+          </div>
+
+          <div class="surface-card" data-customers-container></div>
+        </section>
+
+        <!-- 4. Góp ý -->
+        <section id="panel-feedback" class="panel" data-section="feedback" aria-labelledby="feedback-title" hidden>
+          <div class="panel__header">
+            <div>
+              <h1 id="feedback-title" class="panel__title">Góp ý</h1>
+              <p class="panel__subtitle">Danh sách góp ý cho cửa hàng.</p>
+            </div>
+            <button class="button button--secondary" type="button" data-feedback-refresh>Tải lại</button>
+          </div>
+
+          <div class="toolbar">
+            <div class="toolbar__chips" data-feedback-filters></div>
+            <label class="search-box">
+              <svg class="search-box__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+                <circle cx="11" cy="11" r="7"></circle>
+                <path d="m20 20-3.5-3.5"></path>
+              </svg>
+              <input
+                class="search-box__input"
+                type="search"
+                data-feedback-search
+                placeholder="Tìm người gửi, email hoặc nội dung..."
+                aria-label="Tìm kiếm góp ý"
+              >
+            </label>
+          </div>
+
+          <p class="feedback-notice" data-feedback-notice hidden></p>
+          <div class="feedback-list" data-feedback-container></div>
+        </section>
+
+        <section
+          id="panel-revenue"
+          class="panel"
+          data-section="revenue"
+          aria-labelledby="revenue-title"
+          hidden
+        >
+          <div class="panel__header">
+            <div>
+              <h1 id="revenue-title" class="panel__title">Doanh thu</h1>
+              <p class="panel__subtitle">Tổng hợp doanh thu từ các đơn đã giao thành công.</p>
+            </div>
+          </div>
+
+          <div class="toolbar">
+            <div class="revenue-date-bar" data-revenue-date-bar>
+              <div class="revenue-combobox revenue-combobox--day" data-revenue-field="day">
+                <div class="revenue-combobox__control">
+                  <input
+                    class="revenue-combobox__input"
+                    type="text"
+                    inputmode="numeric"
+                    maxlength="2"
+                    role="combobox"
+                    aria-expanded="false"
+                    aria-haspopup="listbox"
+                    aria-label="Ngày"
+                    data-revenue-input="day"
+                    placeholder="Ngày"
+                  >
+                  <button
+                    class="revenue-combobox__toggle"
+                    type="button"
+                    data-revenue-toggle="day"
+                    aria-label="Mở danh sách ngày"
+                  >▾</button>
+                </div>
+                <div class="revenue-combobox__menu" role="listbox" data-revenue-menu="day" hidden></div>
+              </div>
+
+              <div class="revenue-combobox revenue-combobox--month" data-revenue-field="month">
+                <div class="revenue-combobox__control">
+                  <input
+                    class="revenue-combobox__input"
+                    type="text"
+                    inputmode="numeric"
+                    maxlength="2"
+                    role="combobox"
+                    aria-expanded="false"
+                    aria-haspopup="listbox"
+                    aria-label="Tháng"
+                    data-revenue-input="month"
+                    placeholder="Tháng"
+                  >
+                  <button
+                    class="revenue-combobox__toggle"
+                    type="button"
+                    data-revenue-toggle="month"
+                    aria-label="Mở danh sách tháng"
+                  >▾</button>
+                </div>
+                <div class="revenue-combobox__menu" role="listbox" data-revenue-menu="month" hidden></div>
+              </div>
+
+              <div class="revenue-combobox revenue-combobox--year" data-revenue-field="year">
+                <div class="revenue-combobox__control">
+                  <input
+                    class="revenue-combobox__input"
+                    type="text"
+                    inputmode="numeric"
+                    maxlength="4"
+                    role="combobox"
+                    aria-expanded="false"
+                    aria-haspopup="listbox"
+                    aria-label="Năm"
+                    data-revenue-input="year"
+                    placeholder="Năm"
+                  >
+                  <button
+                    class="revenue-combobox__toggle"
+                    type="button"
+                    data-revenue-toggle="year"
+                    aria-label="Mở danh sách năm"
+                  >▾</button>
+                </div>
+                <div class="revenue-combobox__menu" role="listbox" data-revenue-menu="year" hidden></div>
+              </div>
+
+              <button
+                class="revenue-date-bar__icon-btn revenue-date-bar__icon-btn--calendar"
+                type="button"
+                data-revenue-calendar-toggle
+                aria-label="Chọn ngày trên lịch"
+                title="Chọn ngày trên lịch"
+              >
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="3" y="4" width="18" height="18" rx="2"></rect>
+                  <path d="M16 2v4M8 2v4M3 10h18"></path>
+                </svg>
+              </button>
+
+              <button
+                class="revenue-date-bar__icon-btn revenue-date-bar__icon-btn--clear"
+                type="button"
+                data-revenue-date-clear
+                aria-label="Xóa ngày tháng năm"
+                title="Xóa ngày tháng năm (hiện tất cả)"
+              >
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M18 6 6 18M6 6l12 12"></path>
+                </svg>
+              </button>
+            </div>
+
+            <div class="revenue-toolbar-actions">
+              <label class="search-box">
+                <svg class="search-box__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <circle cx="11" cy="11" r="7"></circle>
+                  <path d="m20 20-3.5-3.5"></path>
+                </svg>
+                <input
+                  class="search-box__input"
+                  type="search"
+                  data-revenue-search
+                  placeholder="Tìm mã đơn, SĐT, họ tên..."
+                  aria-label="Tìm kiếm doanh thu theo mã đơn, số điện thoại, họ tên"
+                >
+              </label>
+
+              <button
+                class="button button--secondary button--compact revenue-sync-btn"
+                type="button"
+                data-revenue-sync-sheet
+              >
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                  <path d="M14 2v6h6"></path>
+                  <path d="M12 18v-6"></path>
+                  <path d="m9.5 14.5 2.5-2.5 2.5 2.5"></path>
+                </svg>
+                <span data-revenue-sync-label>Cập nhật trên Sheets</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="revenue-summary">
+            <article class="surface-card revenue-card revenue-card--primary">
+              <div class="revenue-card__body">
+                <span class="revenue-card__label">Tổng doanh thu</span>
+                <strong class="revenue-card__value revenue-card__value--primary" data-revenue-total>0 ₫</strong>
+                <span class="revenue-card__caption">Từ các đơn đã giao thành công</span>
+              </div>
+              <span class="revenue-card__icon revenue-card__icon--primary" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M3 3v18h18"></path>
+                  <path d="M7 14l4-4 3 3 5-6"></path>
+                </svg>
+              </span>
+            </article>
+            <article class="surface-card revenue-card">
+              <div class="revenue-card__body">
+                <span class="revenue-card__label">Đơn đã giao thành công</span>
+                <strong class="revenue-card__value" data-revenue-count>0</strong>
+                <span class="revenue-card__caption">Khớp bộ lọc thời gian &amp; tìm kiếm</span>
+              </div>
+              <span class="revenue-card__icon" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M9 11l3 3L22 4"></path>
+                  <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path>
+                </svg>
+              </span>
+            </article>
+          </div>
+
+          <div class="surface-card" data-revenue-container></div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <!-- Hộp thoại dùng chung -->
+  <dialog id="admin-modal" class="modal" aria-labelledby="admin-modal-title">
+    <button class="modal__close" type="button" data-modal-close aria-label="Đóng hộp thoại">×</button>
+    <div class="modal__body" data-modal-body></div>
+  </dialog>
+
+  <p id="toast-status" class="toast" role="status" aria-live="polite" aria-atomic="true"></p>
+
+  <script type="module" src="src/main.js"></script>
+</body>
+</html>

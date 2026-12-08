@@ -1,0 +1,613 @@
+/* ==========================================================================
+   Search Input, Form Fields & Detail Lists (BEM)
+   ========================================================================== */
+
+.search-box {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  width: min(100%, 20rem);
+  min-width: 14rem;
+}
+
+.search-box__icon {
+  position: absolute;
+  left: 0.9rem;
+  width: 1rem;
+  height: 1rem;
+  color: var(--color-ink-subtle);
+  pointer-events: none;
+}
+
+.search-box__input {
+  width: 100%;
+  min-height: 2.375rem;
+  padding: 0.42rem 0.95rem 0.42rem 2.35rem;
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-pill);
+  background-color: var(--color-surface);
+  font-size: 0.9rem;
+  transition: border-color var(--duration-fast) ease;
+}
+
+.search-box__input::placeholder {
+  color: var(--color-ink-subtle);
+}
+
+.search-box__input:focus {
+  outline: none;
+  border-color: var(--color-ruby);
+}
+
+/* Form inside Modal */
+.admin-form {
+  display: grid;
+  gap: 0.95rem;
+}
+
+.admin-form__row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.85rem;
+}
+
+.field {
+  display: grid;
+  gap: 0.35rem;
+}
+
+.field__label {
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--color-ink);
+}
+
+.field__control {
+  width: 100%;
+  min-height: 2.55rem;
+  padding: 0.5rem 0.8rem;
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-sm);
+  background-color: var(--color-surface);
+  font-size: 0.93rem;
+}
+
+.field__control:focus {
+  outline: none;
+  border-color: var(--color-ruby);
+}
+
+select.field__control {
+  appearance: none;
+  padding-right: 2.25rem;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%235f5349' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 0.8rem center;
+  cursor: pointer;
+}
+
+textarea.field__control {
+  min-height: 4.75rem;
+  resize: vertical;
+}
+
+.admin-form__actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 0.6rem;
+  margin-top: 0.4rem;
+}
+
+/* Order / Customer Detail Info */
+.detail-box {
+  display: grid;
+  gap: 0.85rem;
+}
+
+.detail-box__meta {
+  display: grid;
+  gap: 0.35rem;
+  padding: 0.9rem 1rem;
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-md);
+  background-color: var(--color-surface);
+  font-size: 0.92rem;
+}
+
+.detail-box__line {
+  margin: 0;
+}
+
+.detail-box__items {
+  margin: 0;
+  padding-left: 1.2rem;
+  display: grid;
+  gap: 0.3rem;
+  font-size: 0.93rem;
+}
+
+.detail-box__total {
+  margin: 0;
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--color-ruby);
+}
+
+/* Ô nhập kèm icon quyển lịch bên phải */
+.input-with-icon {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.input-with-icon__input {
+  padding-right: 2.7rem;
+}
+
+.input-with-icon__btn {
+  position: absolute;
+  right: 0.3rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.1rem;
+  height: 2.1rem;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--color-ruby);
+  transition: background-color var(--duration-fast) ease;
+}
+
+.input-with-icon__btn:hover {
+  background-color: var(--color-blush-soft);
+}
+
+/* Bộ chọn ngày & giờ AM/PM */
+.datetime-picker {
+  margin-top: 0.45rem;
+  padding: 0.85rem 0.95rem;
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-md);
+  background-color: var(--color-surface);
+  box-shadow: var(--shadow-card);
+}
+
+.datetime-picker__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.45rem;
+  margin-bottom: 0.65rem;
+}
+
+.datetime-picker__nav-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2rem;
+  height: 2rem;
+  padding: 0;
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-sm);
+  background-color: var(--color-paper);
+  color: var(--color-ink);
+  font-size: 1.15rem;
+  line-height: 1;
+}
+
+.datetime-picker__nav-btn:hover {
+  border-color: var(--color-ruby);
+  color: var(--color-ruby);
+}
+
+.datetime-picker__selectors {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.datetime-picker__select {
+  padding: 0.3rem 0.45rem;
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-sm);
+  background-color: var(--color-paper);
+  font-size: 0.86rem;
+  font-weight: 500;
+}
+
+/* Combo box giờ / phút cho phép vừa gõ vừa mở danh sách chọn */
+.time-combobox {
+  position: relative;
+}
+
+.time-combobox__control {
+  display: inline-flex;
+  align-items: stretch;
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-sm);
+  background-color: var(--color-paper);
+  overflow: hidden;
+}
+
+.time-combobox__control:focus-within {
+  border-color: var(--color-ruby);
+}
+
+.time-combobox__input {
+  width: 2.35rem;
+  padding: 0.32rem 0.2rem;
+  border: 0;
+  background: transparent;
+  font-size: 0.9rem;
+  font-weight: 600;
+  text-align: center;
+}
+
+.time-combobox__input:focus {
+  outline: none;
+}
+
+.time-combobox__toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.45rem;
+  padding: 0;
+  border: 0;
+  border-left: 1px solid var(--color-line);
+  background-color: var(--color-sage-tint);
+  color: var(--color-ink-muted);
+  font-size: 0.72rem;
+}
+
+.time-combobox__toggle:hover {
+  background-color: var(--color-blush-soft);
+  color: var(--color-ruby);
+}
+
+.time-combobox__menu {
+  position: absolute;
+  left: 0;
+  bottom: calc(100% + 0.25rem);
+  z-index: 5;
+  width: 100%;
+  max-height: 9.5rem;
+  overflow-y: auto;
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-sm);
+  background-color: var(--color-surface);
+  box-shadow: var(--shadow-floating);
+}
+
+.time-combobox__option {
+  display: block;
+  width: 100%;
+  padding: 0.28rem 0.4rem;
+  border: 0;
+  background: transparent;
+  font-size: 0.86rem;
+  font-weight: 500;
+  text-align: center;
+}
+
+.time-combobox__option:hover {
+  background-color: var(--color-sage-tint);
+}
+
+.time-combobox__option--active {
+  background-color: var(--color-blush-soft);
+  color: var(--color-ruby);
+  font-weight: 700;
+}
+
+/* Combo box Dịp tặng / Xuất xứ trong form Sản phẩm */
+.category-combobox {
+  position: relative;
+}
+
+.category-combobox__control {
+  display: flex;
+  align-items: stretch;
+  min-height: 2.55rem;
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-sm);
+  background-color: var(--color-surface);
+  overflow: hidden;
+}
+
+.category-combobox__control:focus-within {
+  border-color: var(--color-ruby);
+}
+
+.category-combobox__input {
+  flex: 1 1 auto;
+  min-width: 0;
+  padding: 0.5rem 0.8rem;
+  border: 0;
+  background: transparent;
+  font-size: 0.93rem;
+}
+
+.category-combobox__input:focus {
+  outline: none;
+}
+
+.category-combobox__toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.25rem;
+  padding: 0;
+  border: 0;
+  border-left: 1px solid var(--color-line);
+  background-color: var(--color-sage-tint);
+  color: var(--color-ink-muted);
+  font-size: 0.85rem;
+}
+
+.category-combobox__toggle:hover {
+  background-color: var(--color-blush-soft);
+  color: var(--color-ruby);
+}
+
+.category-combobox__menu {
+  position: absolute;
+  top: calc(100% + 0.3rem);
+  left: 0;
+  right: 0;
+  z-index: 12;
+  max-height: 12rem;
+  overflow-y: auto;
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-sm);
+  background-color: var(--color-surface);
+  box-shadow: var(--shadow-card);
+}
+
+.category-combobox__option {
+  display: block;
+  width: 100%;
+  padding: 0.5rem 0.8rem;
+  border: 0;
+  border-bottom: 1px solid rgba(223, 215, 204, 0.5);
+  background: transparent;
+  font-size: 0.91rem;
+  text-align: left;
+}
+
+.category-combobox__option:last-child {
+  border-bottom: 0;
+}
+
+.category-combobox__option:hover,
+.category-combobox__option--active {
+  background-color: var(--color-blush-soft);
+  color: var(--color-ruby);
+  font-weight: 600;
+}
+
+/* Modal quản lý Dịp tặng / Xuất xứ */
+.category-manager {
+  display: grid;
+  gap: 1rem;
+}
+
+.category-manager__form {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  gap: 0.55rem;
+  align-items: center;
+}
+
+.category-manager__list {
+  display: grid;
+  gap: 0.45rem;
+  max-height: 18rem;
+  overflow-y: auto;
+}
+
+.category-manager__item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.55rem 0.85rem;
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-sm);
+  background-color: var(--color-surface);
+}
+
+.category-manager__info {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  min-width: 0;
+}
+
+.category-manager__name {
+  font-size: 0.93rem;
+  font-weight: 600;
+  color: var(--color-ink);
+}
+
+@media (max-width: 560px) {
+  .category-manager__form {
+    grid-template-columns: 1fr;
+  }
+}
+
+.datetime-picker__weekdays,
+.datetime-picker__days {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 0.2rem;
+  text-align: center;
+}
+
+.datetime-picker__weekdays {
+  margin-bottom: 0.3rem;
+}
+
+.datetime-picker__weekday {
+  color: var(--color-ink-muted);
+  font-size: 0.76rem;
+  font-weight: 600;
+}
+
+.datetime-picker__days {
+  margin-bottom: 0.75rem;
+}
+
+.datetime-picker__day {
+  height: 2rem;
+  padding: 0;
+  border: 1px solid transparent;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--color-ink);
+  font-size: 0.85rem;
+  font-weight: 500;
+}
+
+.datetime-picker__day:hover {
+  background-color: var(--color-blush-soft);
+  color: var(--color-ruby);
+}
+
+.datetime-picker__day--today {
+  border-color: var(--color-leaf);
+}
+
+.datetime-picker__day--selected {
+  background-color: var(--color-ruby);
+  border-color: var(--color-ruby);
+  color: #ffffff;
+  font-weight: 600;
+}
+
+.datetime-picker__time {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding-top: 0.65rem;
+  border-top: 1px solid var(--color-line);
+}
+
+.datetime-picker__time-label {
+  color: var(--color-ink-muted);
+  font-size: 0.84rem;
+  font-weight: 600;
+}
+
+.datetime-picker__time-inputs {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+}
+
+.datetime-picker__actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.45rem;
+  margin-top: 0.7rem;
+}
+
+/* Bố cục form thêm / sửa sản phẩm: ảnh bên trái ngang hàng tên + nhóm/trạng thái */
+.product-form__hero {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 1.15rem;
+  align-items: center;
+}
+
+.product-form__media {
+  display: flex;
+  justify-content: center;
+}
+
+.product-form__summary {
+  display: grid;
+  gap: 0.95rem;
+  min-width: 0;
+}
+
+.product-image-picker {
+  position: relative;
+  width: 9.25rem;
+  height: 9.25rem;
+  padding: 0;
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-lg);
+  background-color: var(--color-surface);
+  box-shadow: var(--shadow-card);
+  overflow: hidden;
+  cursor: pointer;
+  transition:
+    border-color var(--duration-fast) ease,
+    box-shadow var(--duration-fast) ease,
+    transform var(--duration-fast) ease;
+}
+
+.product-image-picker:hover,
+.product-image-picker:focus-visible {
+  outline: none;
+  border-color: var(--color-ruby);
+  box-shadow: 0 8px 22px rgba(149, 44, 64, 0.14);
+  transform: translateY(-1px);
+}
+
+.product-image-picker__media {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-ink-subtle);
+}
+
+.product-image-picker__img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.product-image-picker__overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: rgba(36, 26, 20, 0.52);
+  color: #ffffff;
+  opacity: 0;
+  transition: opacity var(--duration-fast) ease;
+}
+
+.product-image-picker:hover .product-image-picker__overlay,
+.product-image-picker:focus-visible .product-image-picker__overlay {
+  opacity: 1;
+}
+
+@media (max-width: 560px) {
+  .product-form__hero {
+    grid-template-columns: 1fr;
+  }
+
+  .product-form__summary {
+    width: 100%;
+  }
+
+  .admin-form__row {
+    grid-template-columns: 1fr;
+  }
+
+  .search-box {
+    width: 100%;
+  }
+}

@@ -1,0 +1,113 @@
+/* ==========================================================================
+   Data Table & Row Actions (BEM)
+   ========================================================================== */
+
+.table-wrap {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+  font-size: 0.93rem;
+}
+
+.data-table thead {
+  background-color: var(--color-sage-tint-alt);
+  border-bottom: 1px solid var(--color-line);
+}
+
+.data-table th {
+  padding: 0.85rem 1rem;
+  color: var(--color-ink-muted);
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.data-table td {
+  padding: 0.92rem 1.05rem;
+  border-bottom: 1px solid var(--color-line);
+  vertical-align: middle;
+}
+
+.data-table td:first-child {
+  min-width: 10.6rem;
+}
+
+.data-table td:first-child .data-table__secondary {
+  white-space: nowrap;
+}
+
+.data-table td:nth-child(2) {
+  min-width: 10.5rem;
+}
+
+.data-table tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.data-table tbody tr:hover {
+  background-color: rgba(242, 243, 235, 0.45);
+}
+
+.data-table__primary {
+  display: block;
+  font-weight: 600;
+  color: var(--color-ink);
+}
+
+.data-table__secondary {
+  display: block;
+  margin-top: 0.18rem;
+  color: var(--color-ink-muted);
+  font-size: 0.83rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.data-table__price {
+  font-weight: 700;
+  color: var(--color-ruby);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.data-table__actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.4rem;
+  white-space: nowrap;
+}
+
+.data-table__th-right {
+  text-align: right;
+}
+
+.product-cell {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  min-width: 15.5rem;
+}
+
+.product-thumb {
+  width: 3rem;
+  height: 3rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--color-line);
+  object-fit: cover;
+  flex-shrink: 0;
+  background-color: var(--color-paper);
+}
+
+.product-thumb--empty {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-ink-subtle);
+}

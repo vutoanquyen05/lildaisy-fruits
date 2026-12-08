@@ -1,0 +1,134 @@
+/* ==========================================================================
+   Buttons, Chips & Status Badges (BEM)
+   ========================================================================== */
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-xs);
+  min-height: 2.65rem;
+  padding: 0.55rem 1.35rem;
+  border: 1px solid transparent;
+  border-radius: var(--radius-pill);
+  background-color: var(--color-ruby);
+  color: #ffffff;
+  font-size: 0.92rem;
+  font-weight: 600;
+  line-height: 1.2;
+  white-space: nowrap;
+  transition:
+    background-color var(--duration-fast) var(--ease-standard),
+    transform var(--duration-fast) var(--ease-standard);
+}
+
+.button:hover:not(:disabled) {
+  background-color: var(--color-ruby-hover);
+}
+
+.button:active:not(:disabled) {
+  background-color: var(--color-ruby-active);
+  transform: translateY(1px);
+}
+
+.button:disabled {
+  opacity: 0.55;
+}
+
+.button--compact {
+  min-height: 2.15rem;
+  padding: 0.35rem 0.9rem;
+  font-size: 0.85rem;
+}
+
+.button--secondary {
+  background-color: var(--color-surface);
+  border-color: var(--color-line-strong);
+  color: var(--color-ink);
+}
+
+.button--secondary:hover:not(:disabled) {
+  background-color: var(--color-sage-tint);
+}
+
+.button--ghost-danger {
+  background-color: transparent;
+  border-color: transparent;
+  color: var(--color-ruby);
+}
+
+.button--ghost-danger:hover:not(:disabled) {
+  border-color: var(--color-blush-frame);
+  background-color: var(--color-blush-soft);
+}
+
+/* Filter Chip */
+.chip {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 2.25rem;
+  padding: 0.38rem 1rem;
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-pill);
+  background-color: var(--color-surface);
+  color: var(--color-ink);
+  font-size: 0.88rem;
+  font-weight: 500;
+  line-height: 1.2;
+  white-space: nowrap;
+  transition:
+    background-color var(--duration-fast) ease,
+    border-color var(--duration-fast) ease,
+    color var(--duration-fast) ease;
+}
+
+.chip:hover {
+  border-color: var(--color-ruby);
+  color: var(--color-ruby);
+}
+
+.chip--active,
+.chip[aria-pressed="true"] {
+  border-color: var(--color-ruby);
+  background-color: var(--color-ruby);
+  color: #ffffff;
+}
+
+/* Status Badge */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.25rem 0.7rem;
+  border-radius: var(--radius-pill);
+  font-size: 0.8rem;
+  font-weight: 600;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+.badge--pending {
+  background-color: var(--color-amber-soft);
+  color: var(--color-amber-ink);
+}
+
+.badge--approved {
+  background-color: var(--color-sage-soft);
+  color: var(--color-leaf);
+}
+
+.badge--delivered {
+  background-color: var(--color-blush-soft);
+  color: var(--color-ruby);
+}
+
+.badge--muted {
+  background-color: var(--color-sage-tint);
+  color: var(--color-ink-muted);
+}
+
+.badge--green {
+  background-color: #cbe6c1;
+  color: var(--color-green-accent);
+}
