@@ -8,11 +8,13 @@ export class FeedbackService {
    * @param {string} contactConfig.smsPhone
    * @param {string} contactConfig.phoneDisplay
    * @param {string} [contactConfig.feedbackSheetUrl='']
+   * @param {import('../../core/ApiClient.js').ApiClient | null} [contactConfig.apiClient=null]
    */
-  constructor({ smsPhone, phoneDisplay, feedbackSheetUrl = '' }) {
+  constructor({ smsPhone, phoneDisplay, feedbackSheetUrl = '', apiClient = null }) {
     this.smsPhone = smsPhone;
     this.phoneDisplay = phoneDisplay;
     this.feedbackSheetUrl = String(feedbackSheetUrl || '').trim();
+    this.apiClient = apiClient;
   }
 
   /**
@@ -75,6 +77,24 @@ export class FeedbackService {
     const prepared = this.prepareFeedback(input);
     if (!prepared.ok) {
       return prepared;
+    }
+
+    if (this.apiClient) {
+      try {
+        const { ok, data } = await this.apiClient.request('/api/feedbacks', {
+          method: 'POST',
+          body: prepared.payload,
+        });
+        if (ok) {
+          return {
+            ok: true,
+            mode: 'sheet',
+            statusMessage: data.statusMessage || 'Cảm ơn bạn! Góp ý của bạn đã được ghi nhận.',
+          };
+        }
+      } catch {
+        // Nếu Backend tạm dừng, chuyển tiếp sang Google Sheets trực tiếp bên dưới
+      }
     }
 
     if (!this.feedbackSheetUrl) {

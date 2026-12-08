@@ -1,3 +1,5 @@
+import { createProductFromApiRecord } from '../models/Product.js';
+
 /**
  * CatalogRepository — Cung cấp truy vấn danh mục sản phẩm tách biệt khỏi nguồn dữ liệu.
  */
@@ -9,6 +11,10 @@ export class CatalogRepository {
    * @param {ReadonlyArray<import('../models/Product.js').Product>} collections.fruits
    */
   constructor({ baskets = [], boxes = [], fruits = [] }) {
+    this.#setCollections({ baskets, boxes, fruits });
+  }
+
+  #setCollections({ baskets = [], boxes = [], fruits = [] }) {
     this.collections = {
       baskets: [...baskets],
       boxes: [...boxes],
@@ -18,6 +24,22 @@ export class CatalogRepository {
     this.productMap = new Map(
       [...baskets, ...boxes, ...fruits].map(product => [product.id, product])
     );
+  }
+
+  /**
+   * Đồng bộ danh mục sản phẩm mới nhất từ PostgreSQL API.
+   * @param {Array<Record<string, any>>} records
+   */
+  replaceFromApiRecords(records) {
+    const grouped = { baskets: [], boxes: [], fruits: [] };
+    for (const row of records) {
+      if (row.active === false) continue;
+      const product = createProductFromApiRecord(row);
+      if (row.group === 'boxes') grouped.boxes.push(product);
+      else if (row.group === 'fruits') grouped.fruits.push(product);
+      else grouped.baskets.push(product);
+    }
+    this.#setCollections(grouped);
   }
 
   /**

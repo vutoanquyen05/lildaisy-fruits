@@ -6,7 +6,13 @@ function resolveProductImage(raw) {
   if (raw.image === undefined) {
     return getSeedProductImage(raw.id);
   }
-  return String(raw.image).replace(/^\.\.\/client-web\/images\//, '../images/');
+  const normalized = String(raw.image || '')
+    .trim()
+    .replace(/^\.\.\/client-web\/images\//, '../images/');
+  if (normalized.startsWith('images/')) {
+    return `../${normalized}`;
+  }
+  return normalized;
 }
 
 /**

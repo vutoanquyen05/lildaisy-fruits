@@ -338,11 +338,11 @@ export function renderCheckoutAddressFormView({
     detailInput.focus();
   });
 
-  formEl.addEventListener('submit', event => {
+  formEl.addEventListener('submit', async event => {
     event.preventDefault();
     formErrorEl.textContent = '';
 
-    const result = addressService.addAddress({
+    const result = await addressService.addAddress({
       provinceCity: provinceInput.value,
       detailAddress: detailInput.value,
       contactName: contactNameInput.value,

@@ -149,8 +149,8 @@ export class ShopModalController extends BaseComponent {
   /**
    * @param {import('../../domain/models/Address.js').Address} address
    */
-  #submitOrder(address) {
-    const outcome = this.orderService.placeOrderFromCart({ address });
+  async #submitOrder(address) {
+    const outcome = await this.orderService.placeOrderFromCart({ address });
     if (!outcome.ok) {
       if (outcome.reason === 'unauthenticated') {
         this.eventBus.emit('ui:require-auth-for-checkout');

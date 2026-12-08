@@ -3,39 +3,29 @@ import { CATEGORY_TYPES } from '../repositories/AdminCategoryRepository.js';
 import { normalizeSearchText } from '../../utils/formatters.js';
 
 /**
- * AdminCategoryService — Quản lý danh sách Dịp tặng (cho Giỏ/Hộp quà) và Xuất xứ (cho Trái cây).
+ * AdminCategoryService — Quản lý danh sách Dịp tặng & Xuất xứ đồng bộ với PostgreSQL.
  */
 export class AdminCategoryService {
   /**
    * @param {object} deps
    * @param {import('../repositories/AdminCategoryRepository.js').AdminCategoryRepository} deps.categoryRepository
    * @param {import('../../core/EventBus.js').EventBus} deps.eventBus
+   * @param {import('../../../../src/core/ApiClient.js').ApiClient | null} [deps.apiClient=null]
    */
-  constructor({ categoryRepository, eventBus }) {
+  constructor({ categoryRepository, eventBus, apiClient = null }) {
     this.categoryRepository = categoryRepository;
     this.eventBus = eventBus;
+    this.apiClient = apiClient;
   }
 
-  /**
-   * Lấy toàn bộ danh sách Dịp tặng & Xuất xứ.
-   */
   listAll() {
     return this.categoryRepository.getAll();
   }
 
-  /**
-   * Xác định loại danh mục ('occasion' | 'origin') tương ứng với nhóm sản phẩm.
-   * @param {'baskets' | 'boxes' | 'fruits'} group
-   */
   getTypeForGroup(group) {
     return group === PRODUCT_GROUPS.FRUITS ? CATEGORY_TYPES.ORIGIN : CATEGORY_TYPES.OCCASION;
   }
 
-  /**
-   * Lấy danh sách tên Dịp tặng hoặc Xuất xứ phù hợp với nhóm sản phẩm.
-   * @param {'baskets' | 'boxes' | 'fruits'} group
-   * @returns {string[]}
-   */
   listLabelsForGroup(group) {
     const type = this.getTypeForGroup(group);
     return this.categoryRepository
@@ -44,19 +34,32 @@ export class AdminCategoryService {
       .map(item => item.label);
   }
 
-  /**
-   * Thêm Dịp tặng hoặc Xuất xứ mới.
-   * @param {object} payload
-   * @param {string} payload.label
-   * @param {'occasion' | 'origin'} payload.type
-   */
-  addCategory({ label, type }) {
+  async addCategory({ label, type }) {
     const cleanLabel = String(label || '').trim();
     const validType =
       type === CATEGORY_TYPES.ORIGIN ? CATEGORY_TYPES.ORIGIN : CATEGORY_TYPES.OCCASION;
 
     if (!cleanLabel) {
       return { ok: false, errorMessage: 'Vui lòng nhập tên dịp tặng hoặc xuất xứ.' };
+    }
+
+    if (this.apiClient) {
+      try {
+        const { ok, data } = await this.apiClient.request('/api/admin/categories', {
+          method: 'POST',
+          body: { label: cleanLabel, type: validType },
+        });
+        if (!ok) {
+          return { ok: false, errorMessage: data.errorMessage || 'Không thể thêm danh mục.' };
+        }
+        if (Array.isArray(data.categories)) {
+          this.categoryRepository.saveAll(data.categories);
+        }
+        this.eventBus.emit('categories:changed', { id: data.category?.id });
+        return { ok: true, category: data.category };
+      } catch {
+        // fallback
+      }
     }
 
     const normalized = normalizeSearchText(cleanLabel);
@@ -72,18 +75,12 @@ export class AdminCategoryService {
       type: validType,
       label: cleanLabel,
     };
-    const all = [...this.categoryRepository.getAll(), entity];
-    this.categoryRepository.saveAll(all);
+    this.categoryRepository.saveAll([...this.categoryRepository.getAll(), entity]);
     this.eventBus.emit('categories:changed', { id: entity.id });
     return { ok: true, category: entity };
   }
 
-  /**
-   * Nếu người dùng gõ tay giá trị mới trong combo box sản phẩm thì tự bổ sung vào danh sách.
-   * @param {string} label
-   * @param {'baskets' | 'boxes' | 'fruits'} group
-   */
-  ensureForGroup(label, group) {
+  async ensureForGroup(label, group) {
     const cleanLabel = String(label || '').trim();
     if (!cleanLabel) return;
     const type = this.getTypeForGroup(group);
@@ -92,14 +89,27 @@ export class AdminCategoryService {
       .getAll()
       .some(item => item.type === type && normalizeSearchText(item.label) === normalized);
     if (!exists) {
-      this.addCategory({ label: cleanLabel, type });
+      await this.addCategory({ label: cleanLabel, type });
     }
   }
 
-  /**
-   * @param {string} categoryId
-   */
-  deleteCategory(categoryId) {
+  async deleteCategory(categoryId) {
+    if (this.apiClient) {
+      try {
+        const { ok, data } = await this.apiClient.request(
+          `/api/admin/categories/${encodeURIComponent(categoryId)}`,
+          { method: 'DELETE' }
+        );
+        if (ok && Array.isArray(data.categories)) {
+          this.categoryRepository.saveAll(data.categories);
+          this.eventBus.emit('categories:changed', { id: categoryId });
+          return;
+        }
+      } catch {
+        // fallback
+      }
+    }
+
     this.categoryRepository.deleteById(categoryId);
     this.eventBus.emit('categories:changed', { id: categoryId });
   }

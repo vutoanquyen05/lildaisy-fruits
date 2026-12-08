@@ -52,6 +52,17 @@ export class CatalogSectionController extends BaseComponent {
     this.#renderCategoryChips();
     this.#renderBudgetOptions();
     this.#bindEvents();
+    this.registerCleanup(
+      this.eventBus.on('catalog:updated', () => {
+        this.items = this.catalogRepository.getCollection(this.collectionKey);
+        this.categories = this.catalogRepository.getCategories(this.collectionKey);
+        if (!this.categories.includes(this.activeCategory)) {
+          this.activeCategory = 'Tất cả';
+        }
+        this.#renderCategoryChips();
+        this.render();
+      })
+    );
     this.render();
   }
 
@@ -145,16 +156,19 @@ export class CatalogSectionController extends BaseComponent {
       }
     };
 
-    this.listen(this.chipsToggleBtn, 'click', () => {
-      this.#setCategoriesExpanded(!this.categoriesExpanded);
-    });
+    if (!this._overflowBound) {
+      this._overflowBound = true;
+      this.listen(this.chipsToggleBtn, 'click', () => {
+        this.#setCategoriesExpanded(!this.categoriesExpanded);
+      });
+      if ('ResizeObserver' in window) {
+        const observer = new ResizeObserver(updateOverflowState);
+        observer.observe(this.chipsEl);
+        this.registerCleanup(() => observer.disconnect());
+      }
+    }
 
     updateOverflowState();
-    if ('ResizeObserver' in window) {
-      const observer = new ResizeObserver(updateOverflowState);
-      observer.observe(this.chipsEl);
-      this.registerCleanup(() => observer.disconnect());
-    }
   }
 
   /**

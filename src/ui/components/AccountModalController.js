@@ -487,8 +487,8 @@ export class AccountModalController extends BaseComponent {
       this.passwordInput.focus();
     });
 
-    this.listen(this.logoutBtn, 'click', () => {
-      this.authService.logout();
+    this.listen(this.logoutBtn, 'click', async () => {
+      await this.authService.logout();
       this.authForm.reset();
       this.setMode(ACCOUNT_MODES.LOGIN);
       this.phoneInput.focus();
@@ -603,12 +603,12 @@ export class AccountModalController extends BaseComponent {
 
     this.listen(this.addressForm, 'submit', event => this.#handleAddressSave(event));
 
-    this.listen(this.addressListEl, 'click', event => {
+    this.listen(this.addressListEl, 'click', async event => {
       const target = /** @type {HTMLElement} */ (event.target);
       const setDefaultBtn = target.closest('[data-address-set-default]');
       if (setDefaultBtn) {
         const id = setDefaultBtn.getAttribute('data-address-set-default');
-        if (id && this.addressService.setDefaultAddress(id)) {
+        if (id && (await this.addressService.setDefaultAddress(id))) {
           this.addressStatusEl.textContent = 'Đã cập nhật địa chỉ mặc định.';
         }
         return;
@@ -617,7 +617,7 @@ export class AccountModalController extends BaseComponent {
       const deleteBtn = target.closest('[data-address-delete]');
       if (deleteBtn) {
         const id = deleteBtn.getAttribute('data-address-delete');
-        if (id && this.addressService.deleteAddress(id)) {
+        if (id && (await this.addressService.deleteAddress(id))) {
           this.addressStatusEl.textContent = 'Đã xóa địa chỉ.';
         }
       }
@@ -663,6 +663,14 @@ export class AccountModalController extends BaseComponent {
       this.eventBus.on('addresses:changed', () => {
         if (this.mode === ACCOUNT_MODES.ADDRESSES) {
           this.#renderAddressesList();
+        }
+      })
+    );
+
+    this.registerCleanup(
+      this.eventBus.on('orders:changed', () => {
+        if (this.mode === ACCOUNT_MODES.ORDERS) {
+          this.renderOrders(this.activeOrderSubfilter || ORDER_FILTER_TABS.DELIVERED);
         }
       })
     );
@@ -745,7 +753,7 @@ export class AccountModalController extends BaseComponent {
 
     // Bước 1: Nhập số điện thoại đã đăng ký để lấy mã OTP
     if (this.recoveryStep === RECOVERY_STEPS.REQUEST_OTP) {
-      const otpRes = this.authService.requestPasswordOtp(phone);
+      const otpRes = await this.authService.requestPasswordOtp(phone);
       if (!otpRes.ok) {
         this.recoveryErrorEl.textContent = otpRes.message;
         this.recoveryPhoneInput.focus();
@@ -760,7 +768,7 @@ export class AccountModalController extends BaseComponent {
 
     // Bước 2: Kiểm tra đúng mã OTP mới chuyển sang bước nhập mật khẩu mới & xác nhận mật khẩu
     if (this.recoveryStep === RECOVERY_STEPS.VERIFY_OTP) {
-      const verifyRes = this.authService.verifyPasswordOtp({
+      const verifyRes = await this.authService.verifyPasswordOtp({
         phone,
         code: this.otpCodeInput.value,
       });
@@ -899,12 +907,12 @@ export class AccountModalController extends BaseComponent {
     this.#syncSendOtpButtonState();
   }
 
-  #handleSendPhoneOtp() {
+  async #handleSendPhoneOtp() {
     const typedPhone = this.infoEditPhoneInput.value.trim();
     this.infoErrorEl.textContent = '';
     this.infoErrorEl.classList.remove('auth-form__error--success');
 
-    const res = this.authService.requestPhoneChangeOtp(typedPhone);
+    const res = await this.authService.requestPhoneChangeOtp(typedPhone);
     if (!res.ok) {
       this.infoErrorEl.textContent = res.message;
       this.infoEditPhoneInput.focus();
@@ -919,12 +927,12 @@ export class AccountModalController extends BaseComponent {
     this.infoOtpCodeInput.focus();
   }
 
-  #handleVerifyPhoneOtp() {
+  async #handleVerifyPhoneOtp() {
     const typedPhone = this.infoEditPhoneInput.value.trim();
     this.infoErrorEl.textContent = '';
     this.infoErrorEl.classList.remove('auth-form__error--success');
 
-    const res = this.authService.confirmPhoneChangeOtp({
+    const res = await this.authService.confirmPhoneChangeOtp({
       newPhone: typedPhone,
       code: this.infoOtpCodeInput.value,
     });
@@ -997,7 +1005,7 @@ export class AccountModalController extends BaseComponent {
     this.#syncSendOtpButtonState();
   }
 
-  #handlePersonalInfoSave(event) {
+  async #handlePersonalInfoSave(event) {
     event.preventDefault();
     const user = this.authService.currentUser;
     const typedPhone = this.infoEditPhoneInput.value.trim();
@@ -1017,7 +1025,7 @@ export class AccountModalController extends BaseComponent {
     }
 
     const formData = new FormData(this.infoForm);
-    const result = this.authService.updateProfile({
+    const result = await this.authService.updateProfile({
       name: this.infoEditNameInput.value,
       gender: String(formData.get('editGender') || 'Nam'),
       phone: typedPhone,
@@ -1037,11 +1045,11 @@ export class AccountModalController extends BaseComponent {
     this.infoBackBtn.focus();
   }
 
-  #handleSendChangePwOtp() {
+  async #handleSendChangePwOtp() {
     this.cpwErrorEl.textContent = '';
     this.cpwErrorEl.classList.remove('auth-form__error--success');
 
-    const res = this.authService.requestAccountPasswordOtp();
+    const res = await this.authService.requestAccountPasswordOtp();
     if (!res.ok) {
       this.cpwErrorEl.textContent = res.message;
       return;
@@ -1058,11 +1066,11 @@ export class AccountModalController extends BaseComponent {
     this.cpwOtpCodeInput.focus();
   }
 
-  #handleVerifyChangePwOtp() {
+  async #handleVerifyChangePwOtp() {
     this.cpwErrorEl.textContent = '';
     this.cpwErrorEl.classList.remove('auth-form__error--success');
 
-    const res = this.authService.verifyAccountPasswordOtp(this.cpwOtpCodeInput.value);
+    const res = await this.authService.verifyAccountPasswordOtp(this.cpwOtpCodeInput.value);
     if (!res.ok) {
       if (res.expired) {
         this.cpwOtpBox.hidden = true;
@@ -1188,9 +1196,9 @@ export class AccountModalController extends BaseComponent {
     this.#syncChangePwSendBtn();
   }
 
-  #handleSignupResendOtp() {
+  async #handleSignupResendOtp() {
     this.signupOtpErrorEl.textContent = '';
-    const res = this.authService.resendSignupOtp();
+    const res = await this.authService.resendSignupOtp();
     if (!res.ok) {
       this.setMode(ACCOUNT_MODES.SIGNUP);
       this.authErrorEl.textContent = res.message;
@@ -1204,28 +1212,33 @@ export class AccountModalController extends BaseComponent {
     this.signupOtpCodeInput.focus();
   }
 
-  #handleSignupOtpSubmit(event) {
+  async #handleSignupOtpSubmit(event) {
     event.preventDefault();
     if (this.signupOtpSubmitBtn.disabled) return;
 
     this.signupOtpErrorEl.textContent = '';
-    const res = this.authService.confirmSignupOtp(this.signupOtpCodeInput.value);
+    this.signupOtpSubmitBtn.disabled = true;
+    try {
+      const res = await this.authService.confirmSignupOtp(this.signupOtpCodeInput.value);
 
-    if (!res.ok) {
-      if (res.expired) {
-        this.setMode(ACCOUNT_MODES.SIGNUP);
-        this.authErrorEl.textContent = res.message;
-        this.passwordInput.focus();
-      } else {
-        this.signupOtpErrorEl.textContent = res.message;
-        this.signupOtpCodeInput.focus();
+      if (!res.ok) {
+        if (res.expired) {
+          this.setMode(ACCOUNT_MODES.SIGNUP);
+          this.authErrorEl.textContent = res.message;
+          this.passwordInput.focus();
+        } else {
+          this.signupOtpErrorEl.textContent = res.message;
+          this.signupOtpCodeInput.focus();
+        }
+        return;
       }
-      return;
-    }
 
-    this.setMode(ACCOUNT_MODES.SIGNUP_SUCCESS);
-    this.signupSuccessMessageEl.textContent = res.message;
-    this.signupSuccessContinueBtn.focus();
+      this.setMode(ACCOUNT_MODES.SIGNUP_SUCCESS);
+      this.signupSuccessMessageEl.textContent = res.message;
+      this.signupSuccessContinueBtn.focus();
+    } finally {
+      this.signupOtpSubmitBtn.disabled = false;
+    }
   }
 
   #handleSignupSuccessContinue() {
@@ -1473,11 +1486,11 @@ export class AccountModalController extends BaseComponent {
     this.addressDetailInput.focus();
   }
 
-  #handleAddressSave(event) {
+  async #handleAddressSave(event) {
     event.preventDefault();
     this.addressErrorEl.textContent = '';
 
-    const result = this.addressService.addAddress({
+    const result = await this.addressService.addAddress({
       provinceCity: this.addressProvinceInput.value,
       detailAddress: this.addressDetailInput.value,
       contactName: this.addressContactNameInput.value,

@@ -2,25 +2,21 @@ import { ORDER_STATUS } from '../models/Order.js';
 import { normalizeSearchText } from '../../utils/formatters.js';
 
 /**
- * AdminOrderService — Nghiệp vụ lọc và xác nhận đơn hàng.
+ * AdminOrderService — Nghiệp vụ lọc, xác nhận và hoàn tất đơn hàng trên PostgreSQL.
  */
 export class AdminOrderService {
   /**
    * @param {object} deps
    * @param {import('../repositories/AdminOrderRepository.js').AdminOrderRepository} deps.orderRepository
    * @param {import('../../core/EventBus.js').EventBus} deps.eventBus
+   * @param {import('../../../../src/core/ApiClient.js').ApiClient | null} [deps.apiClient=null]
    */
-  constructor({ orderRepository, eventBus }) {
+  constructor({ orderRepository, eventBus, apiClient = null }) {
     this.orderRepository = orderRepository;
     this.eventBus = eventBus;
+    this.apiClient = apiClient;
   }
 
-  /**
-   * Lọc danh sách đơn hàng theo trạng thái và từ khóa.
-   * @param {object} [criteria]
-   * @param {string} [criteria.status='all']
-   * @param {string} [criteria.query='']
-   */
   listOrders({ status = 'all', query = '' } = {}) {
     const normalizedQuery = normalizeSearchText(query);
     return this.orderRepository.findAllOrders().filter(order => {
@@ -30,9 +26,6 @@ export class AdminOrderService {
     });
   }
 
-  /**
-   * Đếm số lượng đơn theo từng trạng thái cho chip lọc.
-   */
   getStatusCounts() {
     const all = this.orderRepository.findAllOrders();
     return {
@@ -43,21 +36,11 @@ export class AdminOrderService {
     };
   }
 
-  /**
-   * @param {string} orderId
-   */
   getOrderById(orderId) {
     return this.orderRepository.findOrderById(orderId);
   }
 
-  /**
-   * Xác nhận đơn hàng kèm thời gian giao dự kiến và ghi chú của cửa hàng.
-   * @param {string} orderId
-   * @param {object} payload
-   * @param {string} payload.estimatedDelivery
-   * @param {string} [payload.adminNote='']
-   */
-  confirmOrder(orderId, { estimatedDelivery, adminNote = '' }) {
+  async confirmOrder(orderId, { estimatedDelivery, adminNote = '' }) {
     const existing = this.orderRepository.findOrderById(orderId);
     if (!existing) {
       return { ok: false, errorMessage: 'Không tìm thấy đơn hàng.' };
@@ -66,6 +49,31 @@ export class AdminOrderService {
     const cleanEstimate = String(estimatedDelivery || '').trim();
     if (!cleanEstimate) {
       return { ok: false, errorMessage: 'Vui lòng nhập thời gian giao dự kiến.' };
+    }
+
+    if (this.apiClient) {
+      try {
+        const { ok, data } = await this.apiClient.request(
+          `/api/admin/orders/${encodeURIComponent(orderId)}/confirm`,
+          {
+            method: 'PATCH',
+            body: {
+              estimatedDelivery: cleanEstimate,
+              adminNote: String(adminNote || '').trim(),
+            },
+          }
+        );
+        if (!ok) {
+          return { ok: false, errorMessage: data.errorMessage || 'Không thể xác nhận đơn.' };
+        }
+        if (Array.isArray(data.orders)) {
+          this.orderRepository.saveAll(data.orders);
+        }
+        this.eventBus.emit('orders:changed', { orderId, status: ORDER_STATUS.APPROVED });
+        return { ok: true, order: this.orderRepository.findOrderById(orderId) };
+      } catch {
+        // fallback
+      }
     }
 
     const updated = {
@@ -79,11 +87,7 @@ export class AdminOrderService {
     return { ok: true, order: this.orderRepository.findOrderById(orderId) };
   }
 
-  /**
-   * Chuyển đơn hàng Đã duyệt sang trạng thái Đã giao thành công.
-   * @param {string} orderId
-   */
-  markDelivered(orderId) {
+  async markDelivered(orderId) {
     const existing = this.orderRepository.findOrderById(orderId);
     if (!existing) {
       return { ok: false, errorMessage: 'Không tìm thấy đơn hàng.' };
@@ -92,10 +96,26 @@ export class AdminOrderService {
       return { ok: false, errorMessage: 'Chỉ có thể hoàn tất giao cho đơn đã duyệt.' };
     }
 
-    const updated = {
-      ...existing,
-      status: ORDER_STATUS.DELIVERED,
-    };
+    if (this.apiClient) {
+      try {
+        const { ok, data } = await this.apiClient.request(
+          `/api/admin/orders/${encodeURIComponent(orderId)}/deliver`,
+          { method: 'PATCH' }
+        );
+        if (!ok) {
+          return { ok: false, errorMessage: data.errorMessage || 'Không thể cập nhật đơn.' };
+        }
+        if (Array.isArray(data.orders)) {
+          this.orderRepository.saveAll(data.orders);
+        }
+        this.eventBus.emit('orders:changed', { orderId, status: ORDER_STATUS.DELIVERED });
+        return { ok: true, order: this.orderRepository.findOrderById(orderId) };
+      } catch {
+        // fallback
+      }
+    }
+
+    const updated = { ...existing, status: ORDER_STATUS.DELIVERED };
     this.orderRepository.upsert(updated);
     this.eventBus.emit('orders:changed', { orderId, status: ORDER_STATUS.DELIVERED });
     return { ok: true, order: this.orderRepository.findOrderById(orderId) };

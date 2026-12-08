@@ -1,8 +1,8 @@
 /**
  * Composition Root — Điểm khởi chạy duy nhất của ứng dụng Lil’Daisy Fruits.
- * Áp dụng Dependency Injection (SOLID - DIP): khởi tạo các Adapter, Repository,
- * Domain Service và gắn vào các UI Controller độc lập.
+ * Kết nối với Node.js + PostgreSQL Backend qua ApiClient & SSE thời gian thực.
  */
+import { ApiClient } from './core/ApiClient.js';
 import { EventBus } from './core/EventBus.js';
 import { InMemoryStorageAdapter, WebStorageAdapter } from './core/StorageAdapter.js';
 
@@ -38,16 +38,13 @@ import { ShopModalController } from './ui/components/ShopModalController.js';
 import { AccountModalController } from './ui/components/AccountModalController.js';
 import { ContactFormController } from './ui/components/ContactFormController.js';
 
-function bootstrapApp() {
+async function bootstrapApp() {
   const eventBus = new EventBus();
+  const apiClient = new ApiClient();
 
-  // 1. Tầng Lưu trữ (Storage Adapters)
-  // - Giỏ hàng lưu bền vững qua localStorage
-  // - Tài khoản & Đơn hàng lưu tạm trong phiên (dễ dàng đổi sang API / DB sau này)
   const persistentStorage = new WebStorageAdapter('localStorage');
   const sessionMemoryStorage = new InMemoryStorageAdapter();
 
-  // 2. Tầng Truy cập Dữ liệu (Repositories)
   const catalogRepository = new CatalogRepository({
     baskets: GIFT_BASKET_PRODUCTS,
     boxes: GIFT_BOX_PRODUCTS,
@@ -58,7 +55,22 @@ function bootstrapApp() {
   const orderRepository = new OrderRepository(sessionMemoryStorage);
   const addressRepository = new AddressRepository(sessionMemoryStorage);
 
-  // 3. Tầng Nghiệp vụ (Domain Services)
+  const syncCatalogFromServer = async () => {
+    try {
+      const { ok, data } = await apiClient.request('/api/catalog');
+      if (ok && Array.isArray(data.products)) {
+        catalogRepository.replaceFromApiRecords(data.products);
+        eventBus.emit('catalog:updated');
+        eventBus.emit('cart:updated', {
+          totalCount: cartService.totalCount,
+          totalAmount: cartService.totalAmount,
+        });
+      }
+    } catch {
+      // Giữ danh mục mặc định nếu máy chủ Backend chưa khởi động
+    }
+  };
+
   const filterService = new CatalogFilterService();
   const cartService = new CartService({
     cartRepository,
@@ -70,22 +82,34 @@ function bootstrapApp() {
     accountRepository,
     cryptoHasher,
     eventBus,
+    apiClient,
+    onContextHydrated: ({ addresses, orders }) => {
+      if (addresses !== undefined) {
+        addressRepository.saveAll(addresses);
+        eventBus.emit('addresses:changed');
+      }
+      if (orders !== undefined) {
+        orderRepository.saveAll(orders);
+        eventBus.emit('orders:changed');
+      }
+    },
   });
   const orderService = new OrderService({
     orderRepository,
     cartService,
     authService,
     eventBus,
+    apiClient,
   });
   const addressService = new AddressService({
     addressRepository,
     authService,
     eventBus,
+    apiClient,
   });
   const mapLocationService = new MapLocationService();
-  const feedbackService = new FeedbackService(STORE_CONTACT);
+  const feedbackService = new FeedbackService({ ...STORE_CONTACT, apiClient });
 
-  // 4. Tầng Giao diện (UI Controllers)
   const toast = new ToastController(document.getElementById('toast-status'));
 
   new HeaderController(document.querySelector('[data-site-header]'), {
@@ -147,6 +171,16 @@ function bootstrapApp() {
       toast,
     }
   );
+
+  await Promise.all([syncCatalogFromServer(), authService.restoreSession()]);
+
+  apiClient.subscribeEvents(topic => {
+    if (topic === 'products:changed' || topic === 'categories:changed') {
+      syncCatalogFromServer();
+    } else if (topic === 'orders:changed') {
+      orderService.refreshCurrentUserOrders();
+    }
+  });
 }
 
 bootstrapApp();

@@ -2,8 +2,7 @@ import { Order, ORDER_FILTER_TABS, ORDER_STATUS } from '../models/Order.js';
 import { formatCurrency } from '../../utils/formatters.js';
 
 /**
- * OrderService — Điều phối nghiệp vụ tạo đơn hàng từ giỏ hàng và truy vấn đơn hàng.
- * Giữ CartService, AuthService và OrderRepository tách biệt rõ ràng (SRP & DIP).
+ * OrderService — Điều phối nghiệp vụ tạo đơn hàng từ giỏ hàng và đồng bộ đơn hàng với PostgreSQL.
  */
 export class OrderService {
   /**
@@ -12,14 +11,15 @@ export class OrderService {
    * @param {import('./CartService.js').CartService} deps.cartService
    * @param {import('./AuthService.js').AuthService} deps.authService
    * @param {import('../../core/EventBus.js').EventBus} deps.eventBus
+   * @param {import('../../core/ApiClient.js').ApiClient | null} [deps.apiClient=null]
    */
-  constructor({ orderRepository, cartService, authService, eventBus }) {
+  constructor({ orderRepository, cartService, authService, eventBus, apiClient = null }) {
     this.orderRepository = orderRepository;
     this.cartService = cartService;
     this.authService = authService;
     this.eventBus = eventBus;
+    this.apiClient = apiClient;
 
-    // Đồng bộ số điện thoại/tên khách hàng trên các đơn đã lưu nếu hồ sơ thay đổi
     this.eventBus.on('auth:profile-updated', ({ previousPhone, user }) => {
       if (!user) return;
       const all = this.orderRepository.getAll();
@@ -37,10 +37,6 @@ export class OrderService {
     });
   }
 
-  /**
-   * Kiểm tra điều kiện mở bước xác nhận đặt hàng (đã đăng nhập & giỏ có sản phẩm).
-   * @returns {{ ok: true } | { ok: false, reason: 'unauthenticated' | 'empty_cart' }}
-   */
   canCheckout() {
     if (!this.authService.currentUser) {
       return { ok: false, reason: 'unauthenticated' };
@@ -52,20 +48,69 @@ export class OrderService {
   }
 
   /**
-   * Tạo đơn hàng mới từ giỏ hàng hiện tại kèm địa chỉ giao hàng đã chọn.
-   * @param {object} [options]
-   * @param {import('../models/Address.js').Address | null} [options.address]
-   * @returns {{ ok: true, order: Order } | { ok: false, reason: 'unauthenticated' | 'empty_cart' | 'missing_address' }}
+   * Tải mới danh sách đơn hàng của khách hàng hiện tại từ PostgreSQL.
    */
-  placeOrderFromCart({ address = null } = {}) {
+  async refreshCurrentUserOrders() {
+    if (!this.apiClient || !this.authService.currentUser) return;
+    try {
+      const { ok, data } = await this.apiClient.request('/api/orders/my');
+      if (ok && Array.isArray(data.orders)) {
+        this.orderRepository.saveAll(data.orders);
+        this.eventBus.emit('orders:changed');
+      }
+    } catch {
+      // Bỏ qua khi ngoại tuyến
+    }
+  }
+
+  async placeOrderFromCart({ address = null } = {}) {
     const check = this.canCheckout();
     if (!check.ok) return check;
     if (!address) {
       return { ok: false, reason: 'missing_address' };
     }
 
-    const user = this.authService.currentUser;
     const detailedItems = this.cartService.getDetailedItems();
+
+    if (this.apiClient) {
+      try {
+        const { ok, data } = await this.apiClient.request('/api/orders', {
+          method: 'POST',
+          body: {
+            addressId: address.id,
+            address: {
+              contactName: address.contactName,
+              contactPhone: address.contactPhone,
+              provinceCity: address.provinceCity,
+              detailAddress: address.detailAddress,
+              fullAddress: address.fullAddress,
+            },
+            items: detailedItems.map(({ product, quantity, note }) => ({
+              productId: product.id,
+              quantity,
+              note,
+            })),
+          },
+        });
+
+        if (!ok) {
+          return { ok: false, reason: data.reason || 'empty_cart' };
+        }
+
+        if (Array.isArray(data.orders)) {
+          this.orderRepository.saveAll(data.orders);
+        }
+        const order = new Order(data.order);
+        this.cartService.clear();
+        this.eventBus.emit('order:placed', { order });
+        this.eventBus.emit('orders:changed', { order });
+        return { ok: true, order };
+      } catch {
+        // Rơi xuống lưu tạm cục bộ nếu Backend chưa khởi chạy
+      }
+    }
+
+    const user = this.authService.currentUser;
     const lines = detailedItems.map(({ product, quantity, note, lineTotal }) => {
       const base = `${product.title} × ${quantity} · ${formatCurrency(lineTotal)}`;
       return note ? `${base} — ${note}` : base;
@@ -87,15 +132,9 @@ export class OrderService {
     this.orderRepository.prependOrder(order);
     this.cartService.clear();
     this.eventBus.emit('order:placed', { order });
-
     return { ok: true, order };
   }
 
-  /**
-   * Lấy danh sách đơn hàng của tài khoản hiện tại theo tab hoặc trạng thái lọc.
-   * @param {string | string[]} statusFilter
-   * @returns {Order[]}
-   */
   getCurrentUserOrders(statusFilter) {
     const user = this.authService.currentUser;
     if (!user) return [];
@@ -106,11 +145,6 @@ export class OrderService {
     return this.orderRepository.findByCustomer(user.phone, targetStatuses);
   }
 
-  /**
-   * Chọn tab đơn hàng mặc định hợp lý khi mở mục Đơn hàng từ Tài khoản:
-   * Nếu vừa có đơn chờ/đã duyệt mà chưa có đơn 'delivered', ưu tiên hiển thị 'status'.
-   * @returns {string}
-   */
   getPreferredInitialStatus() {
     const delivered = this.getCurrentUserOrders(ORDER_STATUS.DELIVERED);
     if (delivered.length > 0) return ORDER_FILTER_TABS.DELIVERED;

@@ -21,6 +21,9 @@ export class Order {
    * @param {string} props.id
    * @param {string} props.customerName
    * @param {string} props.phone
+   * @param {string} [props.recipientName='']
+   * @param {string} [props.recipientPhone='']
+   * @param {string} [props.shippingAddress='']
    * @param {string} [props.address='']
    * @param {string[]} props.lines
    * @param {number} props.totalAmount
@@ -34,6 +37,9 @@ export class Order {
     id,
     customerName = '',
     phone = '',
+    recipientName = '',
+    recipientPhone = '',
+    shippingAddress = '',
     address = '',
     lines = [],
     totalAmount = 0,
@@ -46,7 +52,9 @@ export class Order {
     this.id = id;
     this.customerName = customerName;
     this.phone = phone;
-    this.address = address;
+    this.recipientName = String(recipientName || customerName || '').trim();
+    this.recipientPhone = String(recipientPhone || phone || '').trim();
+    this.address = String(address || shippingAddress || '').trim();
     this.lines = [...lines];
     this.totalAmount = Number(totalAmount) || 0;
     this.note = note;
@@ -54,6 +62,13 @@ export class Order {
     this.adminNote = String(adminNote || '').trim();
     this.status = status;
     this.createdAt = createdAt;
+  }
+
+  get recipientSummary() {
+    if (this.recipientName && this.recipientPhone) {
+      return `${this.recipientName} (${this.recipientPhone})`;
+    }
+    return this.recipientName || this.recipientPhone || '—';
   }
 
   get shortCode() {
@@ -80,7 +95,15 @@ export class Order {
 
   get searchableText() {
     return normalizeSearchText(
-      [this.shortCode, this.customerName, this.phone, this.address, ...this.lines].join(' ')
+      [
+        this.shortCode,
+        this.customerName,
+        this.phone,
+        this.recipientName,
+        this.recipientPhone,
+        this.address,
+        ...this.lines,
+      ].join(' ')
     );
   }
 }

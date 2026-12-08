@@ -32,10 +32,12 @@ export class AdminRevenueService {
    * @param {object} deps
    * @param {import('../repositories/AdminOrderRepository.js').AdminOrderRepository} deps.orderRepository
    * @param {string} [deps.sheetUrl='']
+   * @param {import('../../../../src/core/ApiClient.js').ApiClient | null} [deps.apiClient=null]
    */
-  constructor({ orderRepository, sheetUrl = '' }) {
+  constructor({ orderRepository, sheetUrl = '', apiClient = null }) {
     this.orderRepository = orderRepository;
     this.sheetUrl = String(sheetUrl || '').trim();
+    this.apiClient = apiClient;
   }
 
   /**
@@ -112,10 +114,6 @@ export class AdminRevenueService {
    * @param {string} [criteria.query='']
    */
   async syncToSheet({ day = null, month = null, year = null, query = '' } = {}) {
-    if (!this.sheetUrl) {
-      return { ok: false, errorMessage: 'Chưa cấu hình URL Google Sheets.' };
-    }
-
     const { orders, totalRevenue } = this.summarize({ day, month, year, query });
     const periodLabel = formatPeriodLabel({ day, month, year });
     const payload = {
@@ -132,6 +130,32 @@ export class AdminRevenueService {
         totalAmount: order.totalAmount,
       })),
     };
+
+    if (this.apiClient) {
+      try {
+        const { ok, data } = await this.apiClient.request('/api/admin/revenue/sync-sheet', {
+          method: 'POST',
+          body: { periodLabel, orders: payload.orders },
+        });
+        if (!ok) {
+          return {
+            ok: false,
+            errorMessage: data.errorMessage || 'Không thể cập nhật dữ liệu lên Google Sheets.',
+          };
+        }
+        return {
+          ok: true,
+          updatedCount: Number(data.updatedCount ?? orders.length),
+          totalRevenue,
+        };
+      } catch {
+        // Rơi xuống gửi trực tiếp nếu Backend tạm dừng
+      }
+    }
+
+    if (!this.sheetUrl) {
+      return { ok: false, errorMessage: 'Chưa cấu hình URL Google Sheets.' };
+    }
 
     try {
       const response = await fetch(this.sheetUrl, {

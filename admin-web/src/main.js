@@ -1,7 +1,8 @@
 /**
  * Composition Root — Điểm khởi chạy duy nhất của trang quản lý Lil’Daisy Fruits.
- * Áp dụng đúng kiến trúc & Dependency Injection như client-web.
+ * Đồng bộ trực tiếp với Node.js + PostgreSQL Backend qua ApiClient & SSE thời gian thực.
  */
+import { ApiClient } from '../../src/core/ApiClient.js';
 import { EventBus } from './core/EventBus.js';
 import { WebStorageAdapter } from './core/StorageAdapter.js';
 import { ADMIN_CONFIG } from './domain/data/config.js';
@@ -27,8 +28,9 @@ import { CustomersPanelController } from './ui/components/CustomersPanelControll
 import { FeedbackPanelController } from './ui/components/FeedbackPanelController.js';
 import { RevenuePanelController } from './ui/components/RevenuePanelController.js';
 
-function bootstrapAdmin() {
+async function bootstrapAdmin() {
   const eventBus = new EventBus();
+  const apiClient = new ApiClient();
   const storage = new WebStorageAdapter('localStorage');
 
   // 1. Repositories
@@ -37,17 +39,52 @@ function bootstrapAdmin() {
   const categoryRepository = new AdminCategoryRepository(storage);
   const feedbackRepository = new AdminFeedbackRepository(storage, {
     sheetUrl: ADMIN_CONFIG.feedbackSheetUrl,
+    apiClient,
   });
 
+  // Nạp dữ liệu chuẩn từ PostgreSQL trước khi render
+  const refreshAllFromServer = async () => {
+    try {
+      const { ok, data } = await apiClient.request('/api/admin/bootstrap');
+      if (!ok) return;
+      if (Array.isArray(data.products)) {
+        productRepository.saveAll(data.products);
+        eventBus.emit('products:changed');
+      }
+      if (Array.isArray(data.categories)) {
+        categoryRepository.saveAll(data.categories);
+        eventBus.emit('categories:changed');
+      }
+      if (Array.isArray(data.orders)) {
+        orderRepository.saveAll(data.orders);
+        eventBus.emit('orders:changed');
+      }
+      if (Array.isArray(data.feedbacks) && data.feedbacks.length > 0) {
+        feedbackRepository.saveAll(data.feedbacks);
+        eventBus.emit('feedback:changed');
+      }
+    } catch {
+      // Giữ cache localStorage nếu Backend tạm dừng
+    }
+  };
+
+  await refreshAllFromServer();
+
   // 2. Domain Services
-  const orderService = new AdminOrderService({ orderRepository, eventBus });
-  const productService = new AdminProductService({ productRepository, eventBus });
-  const categoryService = new AdminCategoryService({ categoryRepository, eventBus });
+  const orderService = new AdminOrderService({ orderRepository, eventBus, apiClient });
+  const productService = new AdminProductService({
+    productRepository,
+    categoryRepository,
+    eventBus,
+    apiClient,
+  });
+  const categoryService = new AdminCategoryService({ categoryRepository, eventBus, apiClient });
   const customerService = new AdminCustomerService({ orderRepository });
   const feedbackService = new AdminFeedbackService({ feedbackRepository, eventBus });
   const revenueService = new AdminRevenueService({
     orderRepository,
     sheetUrl: ADMIN_CONFIG.revenueSheetUrl,
+    apiClient,
   });
 
   // 3. UI Controllers
@@ -90,6 +127,39 @@ function bootstrapAdmin() {
     revenueService,
     toast,
     eventBus,
+  });
+
+  // 4. Lắng nghe cập nhật thời gian thực qua SSE từ trang khách hàng / tab khác
+  apiClient.subscribeEvents(async topic => {
+    try {
+      if (topic === 'orders:changed') {
+        const { ok, data } = await apiClient.request('/api/admin/orders');
+        if (ok && Array.isArray(data.orders)) {
+          orderRepository.saveAll(data.orders);
+          eventBus.emit('orders:changed');
+        }
+      } else if (topic === 'products:changed') {
+        const { ok, data } = await apiClient.request('/api/admin/products');
+        if (ok && Array.isArray(data.products)) {
+          productRepository.saveAll(data.products);
+          eventBus.emit('products:changed');
+        }
+      } else if (topic === 'categories:changed') {
+        const { ok, data } = await apiClient.request('/api/admin/categories');
+        if (ok && Array.isArray(data.categories)) {
+          categoryRepository.saveAll(data.categories);
+          eventBus.emit('categories:changed');
+        }
+      } else if (topic === 'feedback:changed') {
+        const { ok, data } = await apiClient.request('/api/admin/feedbacks');
+        if (ok && Array.isArray(data.items)) {
+          feedbackRepository.saveAll(data.items);
+          eventBus.emit('feedback:changed');
+        }
+      }
+    } catch {
+      // Bỏ qua lỗi mạng tạm thời
+    }
   });
 }
 

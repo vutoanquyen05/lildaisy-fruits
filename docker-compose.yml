@@ -1,0 +1,56 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: lildaisy-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-lildaisy_fruits}
+      POSTGRES_USER: ${POSTGRES_USER:-lildaisy}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-lildaisy_secret_2026}
+      TZ: Asia/Ho_Chi_Minh
+    ports:
+      - "127.0.0.1:${POSTGRES_PORT:-5433}:5432"
+    volumes:
+      - lildaisy_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-lildaisy} -d ${POSTGRES_DB:-lildaisy_fruits}"]
+      interval: 3s
+      timeout: 3s
+      retries: 15
+
+  adminer:
+    image: adminer:latest
+    container_name: lildaisy-adminer
+    restart: unless-stopped
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      ADMINER_DEFAULT_SERVER: postgres
+      ADMINER_DESIGN: nette
+    ports:
+      - "127.0.0.1:${ADMINER_PORT:-8080}:8080"
+
+  api:
+    profiles: ["full"]
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: lildaisy-api
+    restart: unless-stopped
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      PORT: 3000
+      POSTGRES_HOST: postgres
+      POSTGRES_PORT: 5432
+      POSTGRES_DB: ${POSTGRES_DB:-lildaisy_fruits}
+      POSTGRES_USER: ${POSTGRES_USER:-lildaisy}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-lildaisy_secret_2026}
+      FEEDBACK_SHEET_URL: ${FEEDBACK_SHEET_URL:-}
+    ports:
+      - "${PORT:-3000}:3000"
+
+volumes:
+  lildaisy_pgdata:

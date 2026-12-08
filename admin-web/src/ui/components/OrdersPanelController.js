@@ -201,8 +201,10 @@ export class OrdersPanelController extends BaseComponent {
         attrs: { type: 'button' },
         dataset: { orderMarkDelivered: order.id },
       });
-      deliveredBtn.addEventListener('click', () => {
-        const result = this.orderService.markDelivered(order.id);
+      deliveredBtn.addEventListener('click', async () => {
+        deliveredBtn.disabled = true;
+        const result = await this.orderService.markDelivered(order.id);
+        deliveredBtn.disabled = false;
         if (!result.ok) {
           this.toast.show(result.errorMessage);
           return;
@@ -217,7 +219,7 @@ export class OrdersPanelController extends BaseComponent {
       createElement('div', { className: 'detail-box__meta' }, [
         createElement('p', {
           className: 'detail-box__line',
-          text: `Khách hàng: ${order.customerName} (${order.phone})`,
+          text: `Người nhận: ${order.recipientSummary}`,
         }),
         createElement('p', {
           className: 'detail-box__line',
@@ -339,12 +341,15 @@ export class OrdersPanelController extends BaseComponent {
       ]),
     ]);
 
-    form.addEventListener('submit', event => {
+    form.addEventListener('submit', async event => {
       event.preventDefault();
-      const result = this.orderService.confirmOrder(order.id, {
+      const submitBtn = form.querySelector('[data-order-confirm-submit]');
+      if (submitBtn) submitBtn.disabled = true;
+      const result = await this.orderService.confirmOrder(order.id, {
         estimatedDelivery: estimateInput.value,
         adminNote: noteInput.value,
       });
+      if (submitBtn) submitBtn.disabled = false;
       if (!result.ok) {
         this.toast.show(result.errorMessage);
         estimateInput.focus();

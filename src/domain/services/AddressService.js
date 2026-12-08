@@ -1,7 +1,8 @@
 import { Address } from '../models/Address.js';
 
 /**
- * AddressService — Nghiệp vụ quản lý sổ địa chỉ giao hàng của tài khoản đang đăng nhập.
+ * AddressService — Nghiệp vụ quản lý sổ địa chỉ giao hàng của tài khoản đang đăng nhập,
+ * đồng bộ trực tiếp với PostgreSQL qua ApiClient.
  */
 export class AddressService {
   /**
@@ -9,13 +10,14 @@ export class AddressService {
    * @param {import('../repositories/AddressRepository.js').AddressRepository} deps.addressRepository
    * @param {import('./AuthService.js').AuthService} deps.authService
    * @param {import('../../core/EventBus.js').EventBus} deps.eventBus
+   * @param {import('../../core/ApiClient.js').ApiClient | null} [deps.apiClient=null]
    */
-  constructor({ addressRepository, authService, eventBus }) {
+  constructor({ addressRepository, authService, eventBus, apiClient = null }) {
     this.addressRepository = addressRepository;
     this.authService = authService;
     this.eventBus = eventBus;
+    this.apiClient = apiClient;
 
-    // Đồng bộ ownerPhone khi khách hàng đổi số điện thoại tài khoản
     this.eventBus.on('auth:profile-updated', ({ previousPhone, user }) => {
       if (!user || previousPhone === user.phone) return;
       const all = this.addressRepository.getAll();
@@ -33,35 +35,17 @@ export class AddressService {
     });
   }
 
-  /**
-   * Lấy toàn bộ địa chỉ của tài khoản hiện tại.
-   * @returns {Address[]}
-   */
   getCurrentUserAddresses() {
     const user = this.authService.currentUser;
     if (!user) return [];
     return this.addressRepository.findByOwner(user.phone);
   }
 
-  /**
-   * Lấy địa chỉ mặc định của tài khoản hiện tại (nếu có).
-   * @returns {Address | null}
-   */
   getDefaultAddress() {
     return this.getCurrentUserAddresses().find(addr => addr.isDefault) || null;
   }
 
-  /**
-   * Thêm địa chỉ mới cho tài khoản đang đăng nhập.
-   * Chỉ cho phép tối đa 1 địa chỉ mặc định; bật mặc định ở địa chỉ mới sẽ tắt ở địa chỉ cũ.
-   * @param {object} payload
-   * @param {string} payload.provinceCity
-   * @param {string} payload.detailAddress
-   * @param {string} payload.contactName
-   * @param {string} payload.contactPhone
-   * @param {boolean} [payload.isDefault=false]
-   */
-  addAddress({
+  async addAddress({
     provinceCity,
     detailAddress,
     contactName,
@@ -106,8 +90,34 @@ export class AddressService {
       };
     }
 
-    const shouldBeDefault = Boolean(isDefault);
+    if (this.apiClient) {
+      try {
+        const { ok, data } = await this.apiClient.request('/api/addresses', {
+          method: 'POST',
+          body: {
+            provinceCity: cleanProvince,
+            detailAddress: cleanDetail,
+            contactName: cleanContactName,
+            contactPhone: cleanContactPhone,
+            isDefault: Boolean(isDefault),
+          },
+        });
+        if (!ok) {
+          return { ok: false, field: data.field || 'provinceCity', message: data.message };
+        }
+        this.addressRepository.saveAll(data.addresses || []);
+        this.eventBus.emit('addresses:changed', { ownerPhone: user.phone });
+        return {
+          ok: true,
+          address: new Address(data.address),
+          message: data.message || 'Đã lưu địa chỉ mới.',
+        };
+      } catch {
+        // Dự phòng cục bộ nếu máy chủ chưa bật
+      }
+    }
 
+    const shouldBeDefault = Boolean(isDefault);
     const newAddress = new Address({
       id: typeof crypto?.randomUUID === 'function' ? crypto.randomUUID() : `addr-${Date.now()}`,
       ownerPhone: user.phone,
@@ -126,20 +136,27 @@ export class AddressService {
     this.addressRepository.saveAll(all);
     this.eventBus.emit('addresses:changed', { ownerPhone: user.phone });
 
-    return {
-      ok: true,
-      address: newAddress,
-      message: 'Đã lưu địa chỉ mới.',
-    };
+    return { ok: true, address: newAddress, message: 'Đã lưu địa chỉ mới.' };
   }
 
-  /**
-   * Đặt một địa chỉ làm mặc định cho tài khoản hiện tại.
-   * @param {string} addressId
-   */
-  setDefaultAddress(addressId) {
+  async setDefaultAddress(addressId) {
     const user = this.authService.currentUser;
     if (!user) return false;
+
+    if (this.apiClient) {
+      try {
+        const { ok, data } = await this.apiClient.request(
+          `/api/addresses/${encodeURIComponent(addressId)}/default`,
+          { method: 'PATCH' }
+        );
+        if (!ok) return false;
+        this.addressRepository.saveAll(data.addresses || []);
+        this.eventBus.emit('addresses:changed', { ownerPhone: user.phone });
+        return true;
+      } catch {
+        // fallback
+      }
+    }
 
     let updatedAny = false;
     const all = this.addressRepository.getAll().map(entry => {
@@ -156,24 +173,33 @@ export class AddressService {
     return updatedAny;
   }
 
-  /**
-   * Xóa một địa chỉ của tài khoản hiện tại.
-   * @param {string} addressId
-   */
-  deleteAddress(addressId) {
+  async deleteAddress(addressId) {
     const user = this.authService.currentUser;
     if (!user) return false;
 
+    if (this.apiClient) {
+      try {
+        const { ok, data } = await this.apiClient.request(
+          `/api/addresses/${encodeURIComponent(addressId)}`,
+          { method: 'DELETE' }
+        );
+        if (!ok) return false;
+        this.addressRepository.saveAll(data.addresses || []);
+        this.eventBus.emit('addresses:changed', { ownerPhone: user.phone });
+        return true;
+      } catch {
+        // fallback
+      }
+    }
+
     const target = this.addressRepository.findById(addressId);
     if (!target || target.ownerPhone !== user.phone) return false;
-
     this.addressRepository.deleteById(addressId);
 
     if (target.isDefault) {
       const remaining = this.addressRepository.findByOwner(user.phone);
       if (remaining.length > 0) {
-        this.setDefaultAddress(remaining[0].id);
-        return true;
+        return this.setDefaultAddress(remaining[0].id);
       }
     }
 

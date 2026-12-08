@@ -560,9 +560,10 @@ export class ProductsPanelController extends BaseComponent {
       }
     });
 
-    form.addEventListener('submit', event => {
+    form.addEventListener('submit', async event => {
       event.preventDefault();
-      const result = this.productService.saveProduct({
+      submitBtn.disabled = true;
+      const result = await this.productService.saveProduct({
         id: product?.id,
         group: groupSelect.value,
         name: nameInput.value,
@@ -572,11 +573,12 @@ export class ProductsPanelController extends BaseComponent {
         image: currentImage,
         active: statusSelect.value === 'true',
       });
+      submitBtn.disabled = false;
       if (!result.ok) {
         this.toast.show(result.errorMessage);
         return;
       }
-      this.categoryService.ensureForGroup(
+      await this.categoryService.ensureForGroup(
         categoryCombobox.input.value,
         /** @type {any} */ (groupSelect.value)
       );
@@ -689,9 +691,9 @@ export class ProductsPanelController extends BaseComponent {
       renderManager();
     });
 
-    addForm.addEventListener('submit', event => {
+    addForm.addEventListener('submit', async event => {
       event.preventDefault();
-      const result = this.categoryService.addCategory({
+      const result = await this.categoryService.addCategory({
         label: labelInput.value,
         type: /** @type {any} */ (typeSelect.value),
       });
@@ -705,10 +707,10 @@ export class ProductsPanelController extends BaseComponent {
       this.toast.show(`Đã thêm "${result.category.label}"`);
     });
 
-    listEl.addEventListener('click', event => {
+    listEl.addEventListener('click', async event => {
       const delBtn = /** @type {HTMLElement} */ (event.target).closest('[data-category-delete]');
       if (!delBtn) return;
-      this.categoryService.deleteCategory(delBtn.dataset.categoryDelete);
+      await this.categoryService.deleteCategory(delBtn.dataset.categoryDelete);
       renderManager();
       this.toast.show('Đã xóa khỏi danh sách');
     });
@@ -750,8 +752,10 @@ export class ProductsPanelController extends BaseComponent {
     });
 
     cancelBtn.addEventListener('click', () => this.modal.close());
-    confirmBtn.addEventListener('click', () => {
-      this.productService.deleteProduct(product.id);
+    confirmBtn.addEventListener('click', async () => {
+      confirmBtn.disabled = true;
+      await this.productService.deleteProduct(product.id);
+      confirmBtn.disabled = false;
       this.modal.close();
       this.toast.show(`Đã xóa ${product.name}`);
     });

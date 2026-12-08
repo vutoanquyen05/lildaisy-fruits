@@ -2,24 +2,23 @@ import { PRODUCT_GROUPS } from '../models/AdminProduct.js';
 import { normalizeSearchText } from '../../utils/formatters.js';
 
 /**
- * AdminProductService — Nghiệp vụ tìm kiếm, thêm, sửa, xóa sản phẩm.
+ * AdminProductService — Nghiệp vụ tìm kiếm, thêm, sửa, xóa sản phẩm đồng bộ với PostgreSQL.
  */
 export class AdminProductService {
   /**
    * @param {object} deps
    * @param {import('../repositories/AdminProductRepository.js').AdminProductRepository} deps.productRepository
+   * @param {import('../repositories/AdminCategoryRepository.js').AdminCategoryRepository} [deps.categoryRepository]
    * @param {import('../../core/EventBus.js').EventBus} deps.eventBus
+   * @param {import('../../../../src/core/ApiClient.js').ApiClient | null} [deps.apiClient=null]
    */
-  constructor({ productRepository, eventBus }) {
+  constructor({ productRepository, categoryRepository = null, eventBus, apiClient = null }) {
     this.productRepository = productRepository;
+    this.categoryRepository = categoryRepository;
     this.eventBus = eventBus;
+    this.apiClient = apiClient;
   }
 
-  /**
-   * @param {object} [criteria]
-   * @param {string} [criteria.group='all']
-   * @param {string} [criteria.query='']
-   */
   listProducts({ group = 'all', query = '' } = {}) {
     const normalizedQuery = normalizeSearchText(query);
     return this.productRepository.findAllProducts().filter(product => {
@@ -39,18 +38,11 @@ export class AdminProductService {
     };
   }
 
-  /**
-   * @param {number} productId
-   */
   getProductById(productId) {
     return this.productRepository.findProductById(productId);
   }
 
-  /**
-   * Thêm mới hoặc cập nhật thông tin sản phẩm.
-   * @param {object} payload
-   */
-  saveProduct(payload) {
+  async saveProduct(payload) {
     const name = String(payload.name || '').trim();
     const category = String(payload.category || '').trim();
     const description = String(payload.description || '').trim();
@@ -71,17 +63,60 @@ export class AdminProductService {
       return { ok: false, errorMessage: 'Giá sản phẩm phải lớn hơn 0.' };
     }
 
+    const isNew = !payload.id;
+
+    if (this.apiClient) {
+      try {
+        const endpoint = isNew
+          ? '/api/admin/products'
+          : `/api/admin/products/${encodeURIComponent(payload.id)}`;
+        const { ok, data } = await this.apiClient.request(endpoint, {
+          method: isNew ? 'POST' : 'PUT',
+          body: { group, name, category, price, description, image, active },
+        });
+        if (!ok) {
+          return { ok: false, errorMessage: data.errorMessage || 'Không thể lưu sản phẩm.' };
+        }
+        if (Array.isArray(data.products)) {
+          this.productRepository.saveAll(data.products);
+        }
+        if (this.categoryRepository && Array.isArray(data.categories)) {
+          this.categoryRepository.saveAll(data.categories);
+          this.eventBus.emit('categories:changed');
+        }
+        const savedId = Number(data.product?.id ?? payload.id);
+        this.eventBus.emit('products:changed', { id: savedId });
+        return { ok: true, id: savedId, isNew };
+      } catch {
+        // fallback
+      }
+    }
+
     const id = payload.id ? Number(payload.id) : this.productRepository.nextId();
     this.productRepository.upsert({ id, group, name, category, price, description, image, active });
     this.eventBus.emit('products:changed', { id });
-    return { ok: true, id, isNew: !payload.id };
+    return { ok: true, id, isNew };
   }
 
-  /**
-   * @param {number} productId
-   */
-  deleteProduct(productId) {
-    this.productRepository.deleteById(Number(productId));
-    this.eventBus.emit('products:changed', { id: productId });
+  async deleteProduct(productId) {
+    const id = Number(productId);
+    if (this.apiClient) {
+      try {
+        const { ok, data } = await this.apiClient.request(
+          `/api/admin/products/${encodeURIComponent(id)}`,
+          { method: 'DELETE' }
+        );
+        if (ok && Array.isArray(data.products)) {
+          this.productRepository.saveAll(data.products);
+          this.eventBus.emit('products:changed', { id });
+          return;
+        }
+      } catch {
+        // fallback
+      }
+    }
+
+    this.productRepository.deleteById(id);
+    this.eventBus.emit('products:changed', { id });
   }
 }

@@ -69,16 +69,25 @@ class GiftArrangementProduct extends Product {
    * @param {string} props.image
    * @param {string} [titlePrefix='Giỏ']
    */
-  constructor({ id, name, occasion, price, fruit, finish, image }, titlePrefix = 'Giỏ') {
+  constructor(
+    { id, name, occasion, price, fruit = '', finish = '', description = '', image },
+    titlePrefix = 'Giỏ'
+  ) {
     super({ id, name, price, image });
     this.occasion = occasion;
     this.fruit = fruit;
     this.finish = finish;
+    this.customDescription = String(description || '').trim();
     this.titlePrefix = titlePrefix;
   }
 
   get title() {
-    return `${this.titlePrefix} ${this.name}`;
+    const cleanName = String(this.name || '').trim();
+    const prefixLower = `${this.titlePrefix.toLowerCase()} `;
+    if (cleanName.toLowerCase().startsWith(prefixLower)) {
+      return cleanName;
+    }
+    return `${this.titlePrefix} ${cleanName}`;
   }
 
   get category() {
@@ -86,7 +95,15 @@ class GiftArrangementProduct extends Product {
   }
 
   get descriptionLines() {
-    return [`${this.fruit}.`, `${this.finish}.`];
+    if (this.customDescription) {
+      return this.customDescription
+        .split(/(?<=\.)\s+/)
+        .map(line => line.trim())
+        .filter(Boolean);
+    }
+    return [this.fruit ? `${this.fruit}.` : '', this.finish ? `${this.finish}.` : ''].filter(
+      Boolean
+    );
   }
 
   get description() {
@@ -130,10 +147,20 @@ export class ImportedFruitProduct extends Product {
    * @param {string} props.image
    * @param {string} [props.unitWeight='1 kg']
    */
-  constructor({ id, name, origin, price, flavor, image, unitWeight = '1 kg' }) {
+  constructor({
+    id,
+    name,
+    origin,
+    price,
+    flavor = '',
+    description = '',
+    image,
+    unitWeight = '1 kg',
+  }) {
     super({ id, name, price, image });
     this.origin = origin;
     this.flavor = flavor;
+    this.customDescription = String(description || '').trim();
     this.unitWeight = unitWeight;
   }
 
@@ -142,10 +169,48 @@ export class ImportedFruitProduct extends Product {
   }
 
   get description() {
+    if (this.customDescription) {
+      return this.customDescription;
+    }
     return `${this.flavor}. Mỗi hộp gồm ${this.unitWeight} ${this.name.toLowerCase()}.`;
   }
 
   get noteLabel() {
     return 'Ghi chú cho cửa hàng';
   }
+}
+
+/**
+ * Khởi tạo đúng lớp Product từ bản ghi trả về bởi PostgreSQL API.
+ * @param {object} row
+ */
+export function createProductFromApiRecord(row) {
+  if (row.group === 'boxes') {
+    return new GiftBoxProduct({
+      id: row.id,
+      name: row.name,
+      occasion: row.category,
+      price: row.price,
+      description: row.description,
+      image: row.image,
+    });
+  }
+  if (row.group === 'fruits') {
+    return new ImportedFruitProduct({
+      id: row.id,
+      name: row.name,
+      origin: row.category,
+      price: row.price,
+      description: row.description,
+      image: row.image,
+    });
+  }
+  return new GiftBasketProduct({
+    id: row.id,
+    name: row.name,
+    occasion: row.category,
+    price: row.price,
+    description: row.description,
+    image: row.image,
+  });
 }

@@ -1,0 +1,20 @@
+{
+  "name": "lildaisy-fruits",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Lil'Daisy Fruits — Storefront, Admin Portal & Node.js + PostgreSQL Backend",
+  "type": "module",
+  "scripts": {
+    "db:up": "docker compose up -d postgres adminer",
+    "db:down": "docker compose stop postgres adminer",
+    "db:migrate": "node backend/src/db/migrate.js",
+    "start": "node backend/src/server.js",
+    "dev": "node --watch backend/src/server.js",
+    "docker:full": "docker compose --profile full up -d --build",
+    "test": "node --test backend/tests/*.test.js"
+  },
+  "dependencies": {
+    "express": "^4.21.2",
+    "pg": "^8.13.3"
+  }
+}
