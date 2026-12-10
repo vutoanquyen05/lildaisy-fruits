@@ -1,5 +1,6 @@
 import { createElement } from '../../utils/dom.js';
 import { InteractiveMapController } from './InteractiveMapController.js';
+import { attachMapSearchSuggestions } from './AddressMapAutocomplete.js';
 
 function createChevronRightIcon() {
   const svgNS = 'http://www.w3.org/2000/svg';
@@ -174,18 +175,12 @@ export function renderCheckoutAddressFormView({
   let pendingMapLocation = null;
   let mapRequestSeq = 0;
 
-  const gpsBtn = createElement('button', {
-    className: 'button button--secondary button--compact',
-    text: 'Lấy vị trí hiện tại',
-    attrs: { type: 'button' },
-    dataset: { checkoutAddrGps: '' },
-  });
   const mapQueryInput = createElement('input', {
     className: 'auth-form__input',
     attrs: {
       type: 'text',
-      placeholder: 'Nhập địa chỉ, tọa độ hoặc dán link Google Maps...',
-      'aria-label': 'Tìm vị trí hoặc dán tọa độ bản đồ',
+      placeholder: 'Tìm kiếm địa điểm',
+      'aria-label': 'Tìm kiếm địa điểm',
     },
     dataset: { checkoutAddrMapQuery: '' },
   });
@@ -195,14 +190,12 @@ export function renderCheckoutAddressFormView({
     attrs: { type: 'button' },
     dataset: { checkoutAddrMapLookup: '' },
   });
+  const mapSearchBox = createElement('div', { className: 'address-map__search-box' }, [
+    createElement('div', { className: 'auth-form__inline-row' }, [mapQueryInput, mapLookupBtn]),
+  ]);
   const mapCanvas = createElement('div', {
     className: 'address-map__canvas',
     dataset: { checkoutAddrMapCanvas: '' },
-  });
-  const mapPreviewEl = createElement('p', {
-    className: 'address-map__preview',
-    attrs: { hidden: true },
-    dataset: { checkoutAddrMapPreview: '' },
   });
   const mapErrorEl = createElement('p', {
     className: 'auth-form__error',
@@ -221,10 +214,8 @@ export function renderCheckoutAddressFormView({
   });
 
   const mapViewEl = createElement('div', { className: 'address-map', attrs: { hidden: true } }, [
-    createElement('div', { className: 'address-map__controls' }, [gpsBtn]),
-    createElement('div', { className: 'auth-form__inline-row' }, [mapQueryInput, mapLookupBtn]),
+    mapSearchBox,
     mapCanvas,
-    mapPreviewEl,
     mapErrorEl,
     createElement('div', { className: 'personal-info__actions' }, [mapBackBtn, mapApplyBtn]),
   ]);
@@ -234,22 +225,36 @@ export function renderCheckoutAddressFormView({
     if (moveMap && Number.isFinite(resolved.lat) && Number.isFinite(resolved.lng)) {
       interactiveMap.setCenter(resolved.lat, resolved.lng, { zoom: 16, pin: true });
     }
-    mapPreviewEl.hidden = false;
-    mapPreviewEl.textContent = [
-      resolved.provinceCity ? `Tỉnh/Thành phố: ${resolved.provinceCity}` : '',
-      resolved.detailAddress ? `Chi tiết: ${resolved.detailAddress}` : '',
-    ]
-      .filter(Boolean)
-      .join(' — ');
+    searchSuggestions.close();
+    mapQueryInput.value = mapLocationService.formatAddressText(resolved);
     mapApplyBtn.disabled = false;
   };
 
+  const handleLocateGps = async () => {
+    const seq = ++mapRequestSeq;
+    mapErrorEl.textContent = '';
+    searchSuggestions.close();
+    mapQueryInput.value = 'Đang định vị vị trí của bạn...';
+    mapApplyBtn.disabled = true;
+    try {
+      const resolved = await mapLocationService.locateCurrentPosition();
+      if (seq === mapRequestSeq) setResolved(resolved, true);
+    } catch (error) {
+      if (seq === mapRequestSeq) {
+        mapQueryInput.value = '';
+        mapErrorEl.textContent =
+          error instanceof Error ? error.message : 'Không thể định vị vị trí hiện tại.';
+      }
+    }
+  };
+
   const interactiveMap = new InteractiveMapController(mapCanvas, {
+    onLocateRequest: handleLocateGps,
     onPickLocation: async ({ lat, lng }) => {
       const seq = ++mapRequestSeq;
       mapErrorEl.textContent = '';
-      mapPreviewEl.hidden = false;
-      mapPreviewEl.textContent = `Đang lấy địa chỉ tại ${lat}, ${lng}...`;
+      searchSuggestions.close();
+      mapQueryInput.value = `Đang lấy địa chỉ tại ${lat}, ${lng}...`;
       mapApplyBtn.disabled = true;
       try {
         const resolved = await mapLocationService.resolveByCoordinates(lat, lng);
@@ -257,10 +262,25 @@ export function renderCheckoutAddressFormView({
         setResolved(resolved, false);
       } catch (error) {
         if (seq !== mapRequestSeq) return;
-        mapPreviewEl.hidden = true;
+        mapQueryInput.value = '';
         mapErrorEl.textContent =
           error instanceof Error ? error.message : 'Không thể dịch tọa độ vừa chọn.';
       }
+    },
+  });
+
+  const searchSuggestions = attachMapSearchSuggestions({
+    inputEl: mapQueryInput,
+    containerEl: mapSearchBox,
+    mapLocationService,
+    getBiasCenter: () => ({
+      lat: interactiveMap.centerLat,
+      lng: interactiveMap.centerLng,
+    }),
+    onSelect: resolved => {
+      mapRequestSeq += 1;
+      mapErrorEl.textContent = '';
+      setResolved(resolved, true);
     },
   });
 
@@ -268,14 +288,14 @@ export function renderCheckoutAddressFormView({
     formEl.hidden = open;
     mapViewEl.hidden = !open;
     titleEl.textContent = open ? 'Chọn vị trí trên bản đồ' : 'Thêm địa chỉ mới';
+    searchSuggestions.close();
     if (open) {
       pendingMapLocation = null;
       mapErrorEl.textContent = '';
-      mapPreviewEl.hidden = true;
       mapApplyBtn.disabled = true;
       mapQueryInput.value = [detailInput.value, provinceInput.value].filter(Boolean).join(', ');
       interactiveMap.reset();
-      gpsBtn.focus();
+      mapQueryInput.focus();
     } else {
       provinceInput.focus();
     }
@@ -284,26 +304,8 @@ export function renderCheckoutAddressFormView({
   mapOpenBtn.addEventListener('click', () => showMapView(true));
   mapBackBtn.addEventListener('click', () => showMapView(false));
 
-  gpsBtn.addEventListener('click', async () => {
-    const seq = ++mapRequestSeq;
-    mapErrorEl.textContent = '';
-    gpsBtn.disabled = true;
-    gpsBtn.textContent = 'Đang định vị...';
-    try {
-      const resolved = await mapLocationService.locateCurrentPosition();
-      if (seq === mapRequestSeq) setResolved(resolved, true);
-    } catch (error) {
-      if (seq === mapRequestSeq) {
-        mapErrorEl.textContent =
-          error instanceof Error ? error.message : 'Không thể định vị vị trí hiện tại.';
-      }
-    } finally {
-      gpsBtn.disabled = false;
-      gpsBtn.textContent = 'Lấy vị trí hiện tại';
-    }
-  });
-
   const runLookup = async () => {
+    searchSuggestions.close();
     const seq = ++mapRequestSeq;
     mapErrorEl.textContent = '';
     mapLookupBtn.disabled = true;
@@ -373,6 +375,9 @@ export function renderCheckoutAddressFormView({
 
   return {
     element: wrapper,
-    destroy: () => interactiveMap.destroy(),
+    destroy: () => {
+      searchSuggestions.destroy();
+      interactiveMap.destroy();
+    },
   };
 }

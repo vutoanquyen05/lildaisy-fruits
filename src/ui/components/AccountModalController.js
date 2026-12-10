@@ -3,6 +3,7 @@ import { createElement } from '../../utils/dom.js';
 import { ORDER_EMPTY_MESSAGES, ORDER_FILTER_TABS, ORDER_STATUS } from '../../domain/models/Order.js';
 import { ModalController } from './ModalController.js';
 import { InteractiveMapController } from './InteractiveMapController.js';
+import { attachMapSearchSuggestions } from './AddressMapAutocomplete.js';
 
 const ACCOUNT_MODES = Object.freeze({
   SIGNUP: 'signup',
@@ -197,11 +198,10 @@ export class AccountModalController extends BaseComponent {
     this.addressCancelBtn = /** @type {HTMLButtonElement} */ (this.$('[data-address-cancel]'));
 
     this.addressMapViewEl = this.$('[data-address-map-view]');
-    this.addressGpsBtn = /** @type {HTMLButtonElement} */ (this.$('[data-address-gps]'));
+    this.addressMapSearchBox = this.$('[data-address-map-search-box]');
     this.addressMapQueryInput = /** @type {HTMLInputElement} */ (this.$('[data-address-map-query]'));
     this.addressMapLookupBtn = /** @type {HTMLButtonElement} */ (this.$('[data-address-map-lookup]'));
     this.addressMapCanvas = this.$('[data-address-map-canvas]');
-    this.addressMapPreviewEl = this.$('[data-address-map-preview]');
     this.addressMapErrorEl = this.$('[data-address-map-error]');
     this.addressMapBackBtn = /** @type {HTMLButtonElement} */ (this.$('[data-address-map-back]'));
     this.addressMapApplyBtn = /** @type {HTMLButtonElement} */ (this.$('[data-address-map-apply]'));
@@ -209,8 +209,25 @@ export class AccountModalController extends BaseComponent {
 
     this.interactiveMap = new InteractiveMapController(this.addressMapCanvas, {
       onPickLocation: ({ lat, lng }) => this.#handleMapSpotClicked(lat, lng),
+      onLocateRequest: () => this.#handleLocateGps(),
     });
     this.registerCleanup(() => this.interactiveMap.destroy());
+
+    this.addressMapSuggestions = attachMapSearchSuggestions({
+      inputEl: this.addressMapQueryInput,
+      containerEl: this.addressMapSearchBox,
+      mapLocationService: this.mapLocationService,
+      getBiasCenter: () => ({
+        lat: this.interactiveMap.centerLat,
+        lng: this.interactiveMap.centerLng,
+      }),
+      onSelect: resolved => {
+        this.mapRequestSeq += 1;
+        this.addressMapErrorEl.textContent = '';
+        this.#setResolvedMapLocation(resolved, { moveMap: true });
+      },
+    });
+    this.registerCleanup(() => this.addressMapSuggestions.destroy());
 
     this.#bindPhoneInputSanitizers();
     this.#bindFormAndNavigationEvents();
@@ -587,7 +604,6 @@ export class AccountModalController extends BaseComponent {
     });
 
     this.listen(this.addressMapOpenBtn, 'click', () => this.#openAddressMapView());
-    this.listen(this.addressGpsBtn, 'click', () => this.#handleLocateGps());
     this.listen(this.addressMapLookupBtn, 'click', () => this.#handleMapLookup());
     this.listen(this.addressMapQueryInput, 'keydown', event => {
       if (event.key === 'Enter') {
@@ -1386,25 +1402,24 @@ export class AccountModalController extends BaseComponent {
   #openAddressMapView() {
     this.pendingMapLocation = null;
     this.addressMapErrorEl.textContent = '';
-    this.addressMapPreviewEl.hidden = true;
-    this.addressMapPreviewEl.textContent = '';
     this.addressMapApplyBtn.disabled = true;
 
     const initialQuery = [this.addressDetailInput.value, this.addressProvinceInput.value]
       .filter(Boolean)
       .join(', ');
     this.addressMapQueryInput.value = initialQuery;
+    this.addressMapSuggestions.close();
 
     this.#setAddressViewState('map');
     this.interactiveMap.reset();
-    this.addressGpsBtn.focus();
+    this.addressMapQueryInput.focus();
   }
 
   async #handleMapSpotClicked(lat, lng) {
     const seq = ++this.mapRequestSeq;
     this.addressMapErrorEl.textContent = '';
-    this.addressMapPreviewEl.hidden = false;
-    this.addressMapPreviewEl.textContent = `Đang lấy địa chỉ tại ${lat}, ${lng}...`;
+    this.addressMapSuggestions.close();
+    this.addressMapQueryInput.value = `Đang lấy địa chỉ tại ${lat}, ${lng}...`;
     this.addressMapApplyBtn.disabled = true;
 
     try {
@@ -1413,7 +1428,7 @@ export class AccountModalController extends BaseComponent {
       this.#setResolvedMapLocation(resolved, { moveMap: false });
     } catch (error) {
       if (seq !== this.mapRequestSeq) return;
-      this.addressMapPreviewEl.hidden = true;
+      this.addressMapQueryInput.value = '';
       this.addressMapErrorEl.textContent =
         error instanceof Error ? error.message : 'Không thể dịch tọa độ vừa chọn.';
     }
@@ -1422,8 +1437,9 @@ export class AccountModalController extends BaseComponent {
   async #handleLocateGps() {
     const seq = ++this.mapRequestSeq;
     this.addressMapErrorEl.textContent = '';
-    this.addressGpsBtn.disabled = true;
-    this.addressGpsBtn.textContent = 'Đang định vị...';
+    this.addressMapSuggestions.close();
+    this.addressMapQueryInput.value = 'Đang định vị vị trí của bạn...';
+    this.addressMapApplyBtn.disabled = true;
 
     try {
       const resolved = await this.mapLocationService.locateCurrentPosition();
@@ -1431,15 +1447,14 @@ export class AccountModalController extends BaseComponent {
       this.#setResolvedMapLocation(resolved, { moveMap: true });
     } catch (error) {
       if (seq !== this.mapRequestSeq) return;
+      this.addressMapQueryInput.value = '';
       this.addressMapErrorEl.textContent =
         error instanceof Error ? error.message : 'Không thể định vị vị trí hiện tại.';
-    } finally {
-      this.addressGpsBtn.disabled = false;
-      this.addressGpsBtn.textContent = 'Lấy vị trí hiện tại';
     }
   }
 
   async #handleMapLookup() {
+    this.addressMapSuggestions.close();
     const seq = ++this.mapRequestSeq;
     this.addressMapErrorEl.textContent = '';
     this.addressMapLookupBtn.disabled = true;
@@ -1464,13 +1479,8 @@ export class AccountModalController extends BaseComponent {
     if (moveMap && Number.isFinite(resolved.lat) && Number.isFinite(resolved.lng)) {
       this.interactiveMap.setCenter(resolved.lat, resolved.lng, { zoom: 16, pin: true });
     }
-    this.addressMapPreviewEl.hidden = false;
-    this.addressMapPreviewEl.textContent = [
-      resolved.provinceCity ? `Tỉnh/Thành phố: ${resolved.provinceCity}` : '',
-      resolved.detailAddress ? `Chi tiết: ${resolved.detailAddress}` : '',
-    ]
-      .filter(Boolean)
-      .join(' — ');
+    this.addressMapSuggestions.close();
+    this.addressMapQueryInput.value = this.mapLocationService.formatAddressText(resolved);
     this.addressMapApplyBtn.disabled = false;
   }
 

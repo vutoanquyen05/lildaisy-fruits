@@ -578,17 +578,84 @@
   gap: 0.8rem;
 }
 
-.address-map__controls {
+.address-map__search-box {
+  position: relative;
+}
+
+.address-map__suggestions {
+  position: absolute;
+  top: calc(100% + 0.3rem);
+  left: 0;
+  right: 0;
+  z-index: 25;
   display: flex;
-  align-items: center;
-  justify-content: flex-start;
-  gap: 0.75rem;
+  flex-direction: column;
+  max-height: 15.5rem;
+  overflow-y: auto;
+  border: 1px solid var(--color-line-strong);
+  border-radius: var(--radius-sm);
+  background-color: var(--color-paper);
+  box-shadow: var(--shadow-floating);
+}
+
+.address-map__suggestions[hidden] {
+  display: none;
+}
+
+.address-map__suggestion {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.6rem;
+  width: 100%;
+  padding: 0.6rem 0.75rem;
+  border: 0;
+  border-bottom: 1px solid var(--color-line);
+  background: transparent;
+  color: var(--color-ink);
+  text-align: left;
+  cursor: pointer;
+}
+
+.address-map__suggestion-icon {
+  flex-shrink: 0;
+  margin-top: 0.12rem;
+  color: var(--color-ink-muted);
+}
+
+.address-map__suggestion-body {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.12rem;
+  min-width: 0;
+}
+
+.address-map__suggestion:last-child {
+  border-bottom: 0;
+}
+
+.address-map__suggestion:hover,
+.address-map__suggestion--active {
+  background-color: var(--color-sage-tint);
+}
+
+.address-map__suggestion-title {
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--color-ink);
+}
+
+.address-map__suggestion-sub {
+  font-size: 0.76rem;
+  color: var(--color-ink-muted);
 }
 
 .address-map__canvas {
   position: relative;
   width: 100%;
-  height: 15rem;
+  aspect-ratio: 1 / 0.9;
+  min-height: 18rem;
+  max-height: 52dvh;
   border: 1px solid var(--color-line);
   border-radius: var(--radius-md);
   background-color: var(--color-sage-tint);
@@ -656,9 +723,57 @@
   color: var(--color-ruby);
 }
 
-.address-map__hint {
+.address-map__zoom-btn--gps {
+  margin-bottom: 0.2rem;
+}
+
+.address-map__layer-btn {
   position: absolute;
   left: 0.6rem;
+  bottom: 0.6rem;
+  z-index: 4;
+  padding: 0.3rem 0.65rem;
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-sm);
+  background-color: rgba(255, 250, 243, 0.96);
+  color: var(--color-ink);
+  font-size: 0.76rem;
+  font-weight: 600;
+  line-height: 1.2;
+  box-shadow: var(--shadow-floating);
+  cursor: pointer;
+}
+
+.address-map__layer-btn:hover,
+.address-map__layer-btn[aria-pressed='true'] {
+  background-color: var(--color-paper);
+  color: var(--color-ruby);
+  border-color: var(--color-ruby);
+}
+
+.address-map__ext-link {
+  position: absolute;
+  right: 0.5rem;
+  bottom: 1.55rem;
+  z-index: 4;
+  padding: 0.22rem 0.55rem;
+  border-radius: var(--radius-pill);
+  background-color: rgba(255, 255, 255, 0.94);
+  color: #1a73e8;
+  font-size: 0.74rem;
+  font-weight: 600;
+  text-decoration: none;
+  box-shadow: var(--shadow-floating);
+}
+
+.address-map__ext-link:hover {
+  background-color: #ffffff;
+  text-decoration: underline;
+}
+
+.address-map__hint {
+  position: absolute;
+  left: 5.1rem;
   bottom: 0.6rem;
   z-index: 4;
   padding: 0.25rem 0.6rem;
@@ -682,15 +797,4 @@
   color: var(--color-ink-muted);
   font-size: 0.68rem;
   pointer-events: none;
-}
-
-.address-map__preview {
-  margin: 0;
-  padding: 0.65rem 0.85rem;
-  border: 1px solid rgba(69, 90, 64, 0.3);
-  border-radius: var(--radius-sm);
-  background-color: var(--color-sage-tint);
-  color: var(--color-leaf);
-  font-size: 0.88rem;
-  line-height: 1.5;
 }

@@ -92,6 +92,11 @@
 }
 
 /* 2. Cart View & Cart Item Blocks */
+.cart-view {
+  clear: both;
+  width: 100%;
+}
+
 .cart-view__list {
   display: flex;
   flex-direction: column;
@@ -199,6 +204,19 @@
   color: var(--color-ink);
   font-size: 1rem;
   font-weight: 500;
+}
+
+.cart-view__actions {
+  width: 100%;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.cart-view__actions > :last-child {
+  margin-left: auto;
 }
 
 /* 3. Order Success Result Block */
@@ -399,9 +417,14 @@
 }
 
 .checkout-confirm__actions {
+  width: 100%;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
   gap: 0.75rem;
+}
+
+.checkout-confirm__actions > :last-child {
+  margin-left: auto;
 }

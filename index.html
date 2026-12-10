@@ -436,12 +436,27 @@
               </div>
             </address>
 
-            <iframe
-              class="store-info__map"
-              title="Vị trí Lil’Daisy Fruits trên Google Maps"
-              loading="lazy"
-              src="https://maps.google.com/maps?q=12%20Nguy%E1%BB%85n%20Tr%E1%BB%8Dng%20Tuy%E1%BB%83n%2C%20P.%20C%E1%BA%A7u%20Ki%E1%BB%87u%2C%20TP.HCM&amp;z=17&amp;hl=vi&amp;output=embed"
-            ></iframe>
+            <div class="store-info__map-wrap">
+              <iframe
+                class="store-info__map"
+                title="Vị trí Lil’Daisy Fruits trên Google Maps"
+                loading="lazy"
+                src="https://maps.google.com/maps?q=Lil%27Daisy%20Fruits%20QMWJ%2BW7%20C%E1%BA%A7u%20Ki%E1%BB%87u%2C%20H%E1%BB%93%20Ch%C3%AD%20Minh%2C%20Vi%E1%BB%87t%20Nam&amp;z=17&amp;hl=vi&amp;iwloc=near&amp;output=embed"
+              ></iframe>
+              <a
+                class="store-info__maps-btn"
+                href="https://www.google.com/maps/search/?api=1&amp;query=Lil%27Daisy+Fruits+QMWJ%2BW7+C%E1%BA%A7u+Ki%E1%BB%87u%2C+H%E1%BB%93+Ch%C3%AD+Minh%2C+Vi%E1%BB%87t+Nam"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <svg class="store-info__maps-btn-icon" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+                  <path d="M15 3h6v6"></path>
+                  <path d="M10 14 21 3"></path>
+                </svg>
+                <span>Mở trong Maps</span>
+              </a>
+            </div>
           </div>
         </div>
       </div>
@@ -1135,30 +1150,25 @@
 
       <!-- Định vị vị trí trên bản đồ -->
       <div class="address-map" data-address-map-view hidden>
-        <div class="address-map__controls">
-          <button class="button button--secondary button--compact" type="button" data-address-gps>
-            Lấy vị trí hiện tại
-          </button>
-        </div>
-
-        <div class="auth-form__inline-row">
-          <input
-            class="auth-form__input"
-            type="text"
-            data-address-map-query
-            aria-label="Tìm vị trí hoặc dán tọa độ bản đồ"
-            placeholder="Nhập địa chỉ, tọa độ hoặc dán link Google Maps..."
-          >
-          <button
-            class="button button--compact auth-form__inline-btn"
-            type="button"
-            data-address-map-lookup
-          >Tìm</button>
+        <div class="address-map__search-box" data-address-map-search-box>
+          <div class="auth-form__inline-row">
+            <input
+              class="auth-form__input"
+              type="text"
+              data-address-map-query
+              aria-label="Tìm kiếm địa điểm"
+              placeholder="Tìm kiếm địa điểm"
+            >
+            <button
+              class="button button--compact auth-form__inline-btn"
+              type="button"
+              data-address-map-lookup
+            >Tìm</button>
+          </div>
         </div>
 
         <div class="address-map__canvas" data-address-map-canvas></div>
 
-        <p class="address-map__preview" data-address-map-preview hidden></p>
         <p class="auth-form__error" data-address-map-error role="alert"></p>
 
         <div class="personal-info__actions">

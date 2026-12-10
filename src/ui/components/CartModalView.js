@@ -166,13 +166,28 @@ export function renderCartModalView({ cartService, onRerenderCart, onRequestChec
   ];
 
   if (!cartService.isEmpty) {
+    const clearBtn = createElement('button', {
+      className: 'button button--secondary',
+      text: 'Bỏ giỏ hàng',
+      attrs: { type: 'button' },
+      dataset: { cartClear: '' },
+    });
+    clearBtn.addEventListener('click', () => {
+      cartService.clear();
+      onRerenderCart();
+    });
+
     const checkoutBtn = createElement('button', {
       className: 'button',
       text: 'Đặt hàng',
       attrs: { type: 'button' },
+      dataset: { cartCheckout: '' },
     });
     checkoutBtn.addEventListener('click', onRequestCheckout);
-    viewChildren.push(checkoutBtn);
+
+    viewChildren.push(
+      createElement('div', { className: 'cart-view__actions' }, [clearBtn, checkoutBtn])
+    );
   }
 
   return createElement('div', { className: 'cart-view' }, viewChildren);
