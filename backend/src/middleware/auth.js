@@ -24,7 +24,7 @@ export async function attachSessionUser(req, _res, next) {
     }
 
     const { rows } = await pool.query(
-      `SELECT a.phone, a.name, a.gender
+      `SELECT a.phone, a.name, a.gender, a.role
        FROM sessions s
        JOIN accounts a ON a.phone = s.account_phone
        WHERE s.token = $1 AND s.expires_at > NOW()
@@ -42,6 +42,7 @@ export async function attachSessionUser(req, _res, next) {
       phone: rows[0].phone,
       name: rows[0].name,
       gender: rows[0].gender,
+      role: rows[0].role || 'customer',
     };
     req.sessionToken = token;
     return next();
@@ -56,6 +57,26 @@ export function requireAuth(req, res, next) {
       ok: false,
       reason: 'unauthenticated',
       message: 'Bạn cần đăng nhập để thực hiện thao tác này.',
+    });
+  }
+  return next();
+}
+
+export function requireAdmin(req, res, next) {
+  if (!req.user) {
+    return res.status(401).json({
+      ok: false,
+      reason: 'unauthenticated',
+      errorMessage: 'Vui lòng đăng nhập tài khoản quản trị.',
+      message: 'Vui lòng đăng nhập tài khoản quản trị.',
+    });
+  }
+  if (req.user.role !== 'admin') {
+    return res.status(403).json({
+      ok: false,
+      reason: 'forbidden',
+      errorMessage: 'Tài khoản của bạn không có quyền truy cập trang quản lý.',
+      message: 'Tài khoản của bạn không có quyền truy cập trang quản lý.',
     });
   }
   return next();

@@ -32,6 +32,7 @@ CREATE TABLE IF NOT EXISTS accounts (
   phone VARCHAR(15) PRIMARY KEY,
   name TEXT NOT NULL DEFAULT '',
   gender TEXT NOT NULL DEFAULT 'Nam' CHECK (gender IN ('Nam', 'Nữ')),
+  role TEXT NOT NULL DEFAULT 'customer' CONSTRAINT accounts_role_check CHECK (role IN ('customer', 'admin')),
   password_hash TEXT NOT NULL,
   created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
   updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()

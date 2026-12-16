@@ -132,6 +132,7 @@ export class AccountModalController extends BaseComponent {
 
     this.profileSection = this.$('[data-profile-view]');
     this.welcomeEl = this.$('[data-profile-welcome]');
+    this.viewAdminPortalBtn = /** @type {HTMLAnchorElement | null} */ (this.$('[data-profile-admin]'));
     this.viewPersonalInfoBtn = this.$('[data-profile-info]');
     this.viewChangePasswordBtn = this.$('[data-profile-change-password]');
     this.viewOrdersBtn = this.$('[data-profile-orders]');
@@ -324,8 +325,13 @@ export class AccountModalController extends BaseComponent {
     }
 
     if (isProfile && this.authService.currentUser) {
-      const { name, phone } = this.authService.currentUser;
+      const { name, phone, role } = this.authService.currentUser;
       this.welcomeEl.textContent = `Xin chào, ${name || phone}!`;
+      if (this.viewAdminPortalBtn) {
+        this.viewAdminPortalBtn.hidden = role !== 'admin';
+      }
+    } else if (this.viewAdminPortalBtn) {
+      this.viewAdminPortalBtn.hidden = true;
     }
 
     if (isPersonalInfo) {

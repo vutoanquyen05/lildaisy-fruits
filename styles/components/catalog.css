@@ -5,7 +5,8 @@
    ========================================================================== */
 
 .catalog {
-  padding-block: var(--space-section);
+  padding-top: clamp(1.25rem, 2.5vw, 1.75rem);
+  padding-bottom: var(--space-section);
 }
 
 .catalog + .catalog {

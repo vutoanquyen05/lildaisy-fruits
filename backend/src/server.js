@@ -12,6 +12,7 @@ async function startServer() {
     console.log(`  Storefront : http://localhost:${ENV.port}`);
     console.log(`  Admin Web  : http://localhost:${ENV.port}/admin-web/`);
     console.log(`  Health API : http://localhost:${ENV.port}/api/health`);
+    console.log(`  Adminer DB : http://localhost:${ENV.adminerPort}`);
   });
 
   const shutdown = async () => {

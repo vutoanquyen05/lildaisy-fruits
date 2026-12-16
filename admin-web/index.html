@@ -16,7 +16,57 @@
   <link rel="stylesheet" href="styles/style.css">
 </head>
 <body>
-  <div class="admin-shell" data-admin-shell>
+  <section class="admin-auth" data-admin-auth hidden aria-labelledby="admin-auth-title">
+    <div class="admin-auth__card">
+      <div class="brand admin-auth__brand">
+        <img class="brand__logo" src="images/brand.svg" width="44" height="44" alt="">
+        <div class="brand__text">
+          <span class="brand__wordmark">Lil’Daisy <span class="brand__accent">Fruits</span></span>
+          <span class="brand__sub">Quản lý cửa hàng</span>
+        </div>
+      </div>
+
+      <h1 id="admin-auth-title" class="admin-auth__title">Đăng nhập quản trị</h1>
+
+      <form class="admin-form" data-admin-auth-form novalidate>
+        <div class="field">
+          <label class="field__label" for="admin-auth-phone">Số điện thoại</label>
+          <input
+            class="field__control"
+            id="admin-auth-phone"
+            data-admin-auth-phone
+            type="tel"
+            inputmode="numeric"
+            autocomplete="tel-national"
+            maxlength="10"
+            placeholder="Nhập số điện thoại quản trị..."
+            required
+          >
+        </div>
+
+        <div class="field">
+          <label class="field__label" for="admin-auth-password">Mật khẩu</label>
+          <input
+            class="field__control"
+            id="admin-auth-password"
+            data-admin-auth-password
+            type="password"
+            autocomplete="current-password"
+            placeholder="Nhập mật khẩu..."
+            required
+          >
+        </div>
+
+        <p class="admin-auth__error" data-admin-auth-error role="alert"></p>
+
+        <button class="button button--full" type="submit" data-admin-auth-submit>Đăng nhập</button>
+      </form>
+
+      <a class="admin-auth__back" href="../index.html">← Quay lại trang khách hàng</a>
+    </div>
+  </section>
+
+  <div class="admin-shell" data-admin-shell hidden>
     <!-- Thanh đầu trang gọn trên màn hình nhỏ -->
     <header class="mobile-bar">
       <div class="brand">
@@ -122,6 +172,9 @@
 
       <div class="sidebar__footer">
         <a class="sidebar__store-link" href="../index.html">← Xem trang khách hàng</a>
+        <button class="sidebar__store-link sidebar__logout" type="button" data-admin-logout>
+          Đăng xuất
+        </button>
       </div>
     </aside>
 

@@ -121,6 +121,8 @@
 }
 
 .sidebar__footer {
+  display: grid;
+  gap: 0.25rem;
   padding-top: 1rem;
   border-top: 1px solid var(--color-line);
 }
@@ -131,11 +133,19 @@
   gap: 0.45rem;
   width: 100%;
   padding: 0.55rem 0.75rem;
+  border: 0;
   border-radius: var(--radius-sm);
+  background: transparent;
   color: var(--color-ink-muted);
   font-size: 0.87rem;
   font-weight: 500;
+  text-align: left;
+  cursor: pointer;
   transition: color var(--duration-fast) ease, background-color var(--duration-fast) ease;
+}
+
+.sidebar__logout {
+  color: var(--color-ruby);
 }
 
 .sidebar__store-link:hover {

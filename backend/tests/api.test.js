@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 import { Order as AdminOrder } from '../../admin-web/src/domain/models/Order.js';
 import { createApp } from '../src/app.js';
+import { ENV } from '../src/config/env.js';
 import { runMigrationsAndSeed } from '../src/db/migrate.js';
 import { pool } from '../src/db/pool.js';
 
@@ -127,12 +128,32 @@ test('Node.js + PostgreSQL API end-to-end integration lifecycle', async () => {
     assert.equal(phoneConfirm.addresses.length, 1);
     assert.equal(phoneConfirm.orders.length, 1);
 
+    // 5b. Admin access control + Admin login
+    const anonAdminRes = await fetch(`${baseUrl}/api/admin/bootstrap`);
+    assert.equal(anonAdminRes.status, 401);
+
+    const customerAdminRes = await fetch(`${baseUrl}/api/admin/bootstrap`, { headers: authHeaders });
+    assert.equal(customerAdminRes.status, 403);
+
+    const adminLoginRes = await fetch(`${baseUrl}/api/auth/login`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ phone: ENV.admin.phone, password: ENV.admin.password }),
+    }).then(r => r.json());
+    assert.equal(adminLoginRes.ok, true);
+    assert.equal(adminLoginRes.user.role, 'admin');
+
+    const adminHeaders = {
+      'Content-Type': 'application/json',
+      Authorization: `Bearer ${adminLoginRes.sessionToken}`,
+    };
+
     // 6. Admin confirms & delivers order -> reflected immediately for customer
     const adminConfirm = await fetch(
       `${baseUrl}/api/admin/orders/${encodeURIComponent(createdOrderId)}/confirm`,
       {
         method: 'PATCH',
-        headers: { 'Content-Type': 'application/json' },
+        headers: adminHeaders,
         body: JSON.stringify({
           estimatedDelivery: '09/12/2026 · 10:00',
           adminNote: 'Đã gói hoa tươi',
@@ -150,7 +171,7 @@ test('Node.js + PostgreSQL API end-to-end integration lifecycle', async () => {
 
     const adminDeliver = await fetch(
       `${baseUrl}/api/admin/orders/${encodeURIComponent(createdOrderId)}/deliver`,
-      { method: 'PATCH' }
+      { method: 'PATCH', headers: adminHeaders }
     ).then(r => r.json());
     assert.equal(adminDeliver.ok, true);
     assert.equal(adminDeliver.order.status, 'delivered');
@@ -158,7 +179,7 @@ test('Node.js + PostgreSQL API end-to-end integration lifecycle', async () => {
     // 7. Admin Product CRUD + Storefront active filter
     const createProd = await fetch(`${baseUrl}/api/admin/products`, {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
+      headers: adminHeaders,
       body: JSON.stringify({
         group: 'baskets',
         name: 'Giỏ Kiểm Thử API',
@@ -181,7 +202,7 @@ test('Node.js + PostgreSQL API end-to-end integration lifecycle', async () => {
     // Hide product (active: false) -> hidden from storefront catalog
     const hideProd = await fetch(`${baseUrl}/api/admin/products/${createdProductId}`, {
       method: 'PUT',
-      headers: { 'Content-Type': 'application/json' },
+      headers: adminHeaders,
       body: JSON.stringify({
         group: 'baskets',
         name: 'Giỏ Kiểm Thử API',

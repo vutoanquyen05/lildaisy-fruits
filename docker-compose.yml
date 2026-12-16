@@ -49,6 +49,9 @@ services:
       POSTGRES_USER: ${POSTGRES_USER:-lildaisy}
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-lildaisy_secret_2026}
       FEEDBACK_SHEET_URL: ${FEEDBACK_SHEET_URL:-}
+      ADMIN_PHONE: ${ADMIN_PHONE:-0123456789}
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD:-123}
+      ADMIN_NAME: ${ADMIN_NAME:-Quản trị viên Lil’Daisy}
     ports:
       - "${PORT:-3000}:3000"
 

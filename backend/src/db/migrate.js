@@ -1,7 +1,9 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { ENV } from '../config/env.js';
 import { pool, withTransaction } from './pool.js';
+import { hashPassword } from '../utils/security.js';
 import { INITIAL_ORDERS, INITIAL_PRODUCTS } from '../../../admin-web/src/domain/data/seedData.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -31,9 +33,28 @@ function normalizeRootImagePath(imagePath) {
 export async function runMigrationsAndSeed() {
   const schemaPath = path.join(__dirname, 'schema.sql');
   const schemaSql = fs.readFileSync(schemaPath, 'utf8');
+  const adminPasswordHash = await hashPassword(ENV.admin.password);
 
   return withTransaction(async client => {
     await client.query(schemaSql);
+    await client.query(
+      `ALTER TABLE accounts ADD COLUMN IF NOT EXISTS role TEXT NOT NULL DEFAULT 'customer'`
+    );
+    await client.query(`
+      DO $$
+      BEGIN
+        IF NOT EXISTS (SELECT 1 FROM pg_constraint WHERE conname = 'accounts_role_check') THEN
+          ALTER TABLE accounts ADD CONSTRAINT accounts_role_check CHECK (role IN ('customer', 'admin'));
+        END IF;
+      END $$;
+    `);
+
+    await client.query(
+      `INSERT INTO accounts (phone, name, gender, role, password_hash)
+       VALUES ($1, $2, 'Nữ', 'admin', $3)
+       ON CONFLICT (phone) DO UPDATE SET role = 'admin'`,
+      [ENV.admin.phone, ENV.admin.name, adminPasswordHash]
+    );
 
     const { rows: catCountRows } = await client.query('SELECT COUNT(*)::int AS count FROM categories');
     if (catCountRows[0].count === 0) {

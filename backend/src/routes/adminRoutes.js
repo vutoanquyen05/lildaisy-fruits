@@ -2,6 +2,7 @@ import crypto from 'node:crypto';
 import { Router } from 'express';
 import { ENV } from '../config/env.js';
 import { pool, withTransaction } from '../db/pool.js';
+import { requireAdmin } from '../middleware/auth.js';
 import { broadcastEvent } from '../realtime/sseHub.js';
 import {
   mapCategoryRow,
@@ -90,6 +91,8 @@ async function syncFeedbacksFromGoogleSheet() {
 }
 
 export const adminRouter = Router();
+
+adminRouter.use(requireAdmin);
 
 adminRouter.get('/bootstrap', async (_req, res, next) => {
   try {

@@ -28,10 +28,94 @@ import { CustomersPanelController } from './ui/components/CustomersPanelControll
 import { FeedbackPanelController } from './ui/components/FeedbackPanelController.js';
 import { RevenuePanelController } from './ui/components/RevenuePanelController.js';
 
+async function ensureAdminSession(apiClient, { authSection, adminShell }) {
+  const form = /** @type {HTMLFormElement} */ (authSection.querySelector('[data-admin-auth-form]'));
+  const phoneInput = /** @type {HTMLInputElement} */ (authSection.querySelector('[data-admin-auth-phone]'));
+  const passwordInput = /** @type {HTMLInputElement} */ (authSection.querySelector('[data-admin-auth-password]'));
+  const errorEl = authSection.querySelector('[data-admin-auth-error]');
+  const submitBtn = /** @type {HTMLButtonElement} */ (authSection.querySelector('[data-admin-auth-submit]'));
+
+  let serverNotice = '';
+  try {
+    const { ok, data } = await apiClient.request('/api/auth/me');
+    if (ok && data.user?.role === 'admin') {
+      authSection.hidden = true;
+      adminShell.hidden = false;
+      return true;
+    }
+    if (ok && data.user && data.user.role !== 'admin') {
+      serverNotice = 'Tài khoản hiện tại không có quyền quản trị. Vui lòng đăng nhập tài khoản admin.';
+    }
+  } catch {
+    serverNotice = 'Không thể kết nối máy chủ Backend. Hãy khởi chạy server trước khi đăng nhập.';
+  }
+
+  adminShell.hidden = true;
+  authSection.hidden = false;
+  errorEl.textContent = serverNotice;
+
+  phoneInput.addEventListener('input', () => {
+    phoneInput.value = phoneInput.value.replace(/[^0-9]/g, '').slice(0, 10);
+  });
+
+  return new Promise(resolve => {
+    form.addEventListener('submit', async event => {
+      event.preventDefault();
+      if (submitBtn.disabled) return;
+      errorEl.textContent = '';
+      submitBtn.disabled = true;
+
+      try {
+        const { ok, data } = await apiClient.request('/api/auth/login', {
+          method: 'POST',
+          body: { phone: phoneInput.value.trim(), password: passwordInput.value },
+        });
+        if (!ok) {
+          errorEl.textContent = data.message || 'Số điện thoại hoặc mật khẩu chưa đúng.';
+          (data.field === 'password' ? passwordInput : phoneInput).focus();
+          return;
+        }
+        if (data.user?.role !== 'admin') {
+          await apiClient.request('/api/auth/logout', { method: 'POST' }).catch(() => {});
+          apiClient.setSessionToken('');
+          errorEl.textContent = 'Tài khoản này không có quyền truy cập trang quản lý.';
+          phoneInput.focus();
+          return;
+        }
+        if (data.sessionToken) {
+          apiClient.setSessionToken(data.sessionToken);
+        }
+        authSection.hidden = true;
+        adminShell.hidden = false;
+        resolve(true);
+      } catch {
+        errorEl.textContent = 'Không thể kết nối máy chủ Backend. Vui lòng thử lại.';
+      } finally {
+        submitBtn.disabled = false;
+      }
+    });
+    phoneInput.focus();
+  });
+}
+
 async function bootstrapAdmin() {
-  const eventBus = new EventBus();
   const apiClient = new ApiClient();
+  const authSection = /** @type {HTMLElement} */ (document.querySelector('[data-admin-auth]'));
+  const adminShell = /** @type {HTMLElement} */ (document.querySelector('[data-admin-shell]'));
+
+  await ensureAdminSession(apiClient, { authSection, adminShell });
+
+  const eventBus = new EventBus();
   const storage = new WebStorageAdapter('localStorage');
+
+  const logoutBtn = document.querySelector('[data-admin-logout]');
+  if (logoutBtn) {
+    logoutBtn.addEventListener('click', async () => {
+      await apiClient.request('/api/auth/logout', { method: 'POST' }).catch(() => {});
+      apiClient.setSessionToken('');
+      window.location.reload();
+    });
+  }
 
   // 1. Repositories
   const orderRepository = new AdminOrderRepository(storage);

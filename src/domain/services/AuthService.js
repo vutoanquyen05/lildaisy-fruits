@@ -21,7 +21,7 @@ export class AuthService {
     this.apiClient = apiClient;
     this.onContextHydrated = onContextHydrated || null;
 
-    /** @type {{ phone: string, name: string, gender: string } | null} */
+    /** @type {{ phone: string, name: string, gender: string, role?: string } | null} */
     this.activeUser = null;
 
     // Challenge IDs khi kết nối PostgreSQL API
@@ -39,6 +39,10 @@ export class AuthService {
 
   get isAuthenticated() {
     return this.activeUser !== null;
+  }
+
+  get isAdmin() {
+    return this.activeUser?.role === 'admin';
   }
 
   get currentUser() {
@@ -671,6 +675,7 @@ export class AuthService {
       phone: account.phone,
       name: account.name,
       gender: account.gender,
+      role: account.role || 'customer',
     };
     this.eventBus.emit('auth:changed', { user: this.currentUser });
   }

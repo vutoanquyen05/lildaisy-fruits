@@ -245,7 +245,7 @@ authRouter.post('/signup/confirm-otp', async (req, res, next) => {
       const sessionToken = await createSessionForAccount(client, res, challenge.phone);
       const context = await loadUserContext(client, challenge.phone);
       return {
-        user: { phone: challenge.phone, name, gender },
+        user: { phone: challenge.phone, name, gender, role: 'customer' },
         sessionToken,
         ...context,
       };
@@ -298,7 +298,12 @@ authRouter.post('/login', async (req, res, next) => {
 
     return res.json({
       ok: true,
-      user: { phone: account.phone, name: account.name, gender: account.gender },
+      user: {
+        phone: account.phone,
+        name: account.name,
+        gender: account.gender,
+        role: account.role || 'customer',
+      },
       sessionToken,
       ...context,
     });
@@ -487,7 +492,7 @@ authRouter.patch('/profile', requireAuth, async (req, res, next) => {
       `UPDATE accounts
        SET name = $1, gender = $2, updated_at = NOW()
        WHERE phone = $3
-       RETURNING phone, name, gender`,
+       RETURNING phone, name, gender, role`,
       [cleanName, cleanGender, req.user.phone]
     );
 
@@ -614,7 +619,7 @@ authRouter.post('/phone-change/confirm-otp', requireAuth, async (req, res, next)
       const updated = await client.query(
         `UPDATE accounts SET phone = $1, updated_at = NOW()
          WHERE phone = $2
-         RETURNING phone, name, gender`,
+         RETURNING phone, name, gender, role`,
         [cleanPhone, req.user.phone]
       );
       await client.query(`UPDATE orders SET customer_phone = $1 WHERE customer_phone = $2`, [
